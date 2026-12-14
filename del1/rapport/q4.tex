@@ -1,0 +1,78 @@
+\section{4-noders firkantelement (Q4)}
+\label{sec:q4}
+
+\subsection{Formulering}
+
+Elementet er et isoparametrisk, bilineært firkantelement i plan spenning. Nodene nummereres som i Waløen, med node 1 i $(\xi,\eta) = (1,1)$, node 2 i $(-1,1)$, node 3 i $(-1,-1)$ og node 4 i $(1,-1)$. Formfunksjonene blir da
+\begin{equation}
+N_1 = \tfrac14(1+\xi)(1+\eta),\quad
+N_2 = \tfrac14(1-\xi)(1+\eta),\quad
+N_3 = \tfrac14(1-\xi)(1-\eta),\quad
+N_4 = \tfrac14(1+\xi)(1-\eta)
+\label{eq:q4_N}
+\end{equation}
+
+Samme formfunksjoner brukes både for geometri og forskyvning. Jacobi-matrisen finnes som $\mathbf J = \mathbf G \mathbf H$, der $\mathbf G$ (2×4) inneholder de deriverte av $N_i$ med hensyn på $\xi$ og $\eta$, og $\mathbf H$ (4×2) inneholder nodekoordinatene. De deriverte med hensyn på $x$ og $y$ blir $\mathbf J^{-1}\mathbf G$, og settes inn i tøyning-forskyvningsmatrisen
+\begin{equation}
+\mathbf B = \begin{bmatrix}
+N_{1,x} & 0 & \cdots & N_{4,x} & 0 \\
+0 & N_{1,y} & \cdots & 0 & N_{4,y} \\
+N_{1,y} & N_{1,x} & \cdots & N_{4,y} & N_{4,x}
+\end{bmatrix}
+\label{eq:q4_B}
+\end{equation}
+med frihetsgradene ordnet som $[u_1\ v_1\ \dots\ u_4\ v_4]$. Siden $\mathbf B$ varierer over elementet, integreres stivhetsmatrisen og den konsistente lastvektoren numerisk med 2×2 Gauss-punkter:
+\begin{equation}
+\mathbf k = \int_{-1}^{1}\!\int_{-1}^{1} \mathbf B^T \mathbf D \mathbf B\, t\, |\mathbf J|\, d\xi\, d\eta, \qquad
+\mathbf f = \int_{-1}^{1}\!\int_{-1}^{1} \mathbf N^T \mathbf q\, t\, |\mathbf J|\, d\xi\, d\eta
+\label{eq:q4_k}
+\end{equation}
+
+Hjørnespenningene beregnes som $\boldsymbol\sigma = \mathbf D \mathbf B \mathbf v$, med $\mathbf B$ evaluert i hjørnene $(\pm1,\pm1)$.
+
+\subsection{Kontroll av elementet}
+
+Elementet er testet på et skjevt element (\texttt{Test\_4node\_quad.py}), slik at Jacobi-matrisen ikke er konstant.
+
+\begin{itemize}
+  \item \textbf{Stivlegemebevegelser:} Translasjon i $x$ og $y$ og rotasjon gir $\mathbf B \mathbf r = \mathbf 0$ og $\mathbf k \mathbf r \approx \mathbf 0$. Det største leddet i $\mathbf k\mathbf r$ er av størrelsesorden $10^{-16}$ relativt til leddene i $\mathbf k$.
+  \item \textbf{Konstant tøyning:} Forskyvningsfelt som tilsvarer konstant $\varepsilon_x$, $\varepsilon_y$ og $\gamma_{xy}$ gir riktig tøyning i alle punktene som er testet, også i hjørnene.
+  \item \textbf{Konsistent last:} Summen av nodekreftene er lik $q \cdot t \cdot A$ i begge retninger.
+\end{itemize}
+
+\subsection{Resultater for utkrageren}
+
+Utkrageren er regnet med 15×9 noder, altså 14×8 elementer. Med Q4 blir forskyvningen i midtnoden på fri ende $v = 0{,}0696$~m. Referanseverdien (Q9 på fineste nett) er 0,0734~m, og Timoshenko-teori gir 0,0737~m. Q4 får dermed omtrent 95~\% av riktig forskyvning. Til sammenligning gir 3-noders trekant (T3) på samme nett 0,0618~m, omtrent 84~\%. Summen av reaksjonskreftene er $-3{,}000\cdot10^6$~N, som balanserer endelasten.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{q4_sigma_x.png}
+  \caption{Bøyespenning $\sigma_x$ for utkrageren med Q4-elementer (forskyvning forstørret 15 ganger).}
+  \label{fig:q4_sigma_x}
+\end{figure}
+
+Bøyespenningen $\sigma_x$ i figur~\ref{fig:q4_sigma_x} varierer lineært over høyden og avtar mot fri ende, som forventet fra bjelketeori. Ved innspenningen blir den $\pm 4{,}54\cdot10^8$~Pa, mot $PL/W = 4{,}5\cdot10^8$~Pa. Hjørnene ved innspenningen er singulære punkter, så verdien der vil fortsette å øke ved finere nett.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{q4_sigma_y.png}
+  \caption{Normalspenning $\sigma_y$ for utkrageren med Q4-elementer.}
+  \label{fig:q4_sigma_y}
+\end{figure}
+
+$\sigma_y$ i figur~\ref{fig:q4_sigma_y} er tilnærmet null langs bjelken, men blir stor nær innspenningen fordi tverrkontraksjonen er forhindret der.
+
+\subsection{Parasittisk skjær}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{q4_tau_xy.png}
+  \caption{Skjærspenning $\tau_{xy}$ for utkrageren med Q4-elementer.}
+  \label{fig:q4_tau_xy}
+\end{figure}
+
+Skjærspenningen i figur~\ref{fig:q4_tau_xy} viser tydelig svakheten til Q4. Etter bjelketeori skal $\tau_{xy}$ være parabolsk over høyden og konstant langs bjelken, med maksimalverdi $1{,}5\,P/A = 2{,}25\cdot10^7$~Pa. Q4 gir i stedet en skjærspenning som skifter fortegn innenfor hvert element, med verdier fra $-5{,}3\cdot10^7$ til $9{,}6\cdot10^7$~Pa.
+
+Dette skyldes at elementet ikke kan beskrive ren bøyning. Ved ren bøyning er det eksakte forskyvningsfeltet $u = cxy$ og $v = -\tfrac12 cx^2$. Q4 kan beskrive $u = cxy$, men ikke $x^2$-leddet i $v$, siden formfunksjonene bare er bilineære. Da blir $\gamma_{xy} = \partial u/\partial y + \partial v/\partial x = cx$ i stedet for null. Denne falske skjærtøyningen er null i elementets midtpunkt og øker lineært mot kantene. Det er stripene i figuren. Gauss-punktene ligger utenfor midtpunktet og fanger opp den falske tøyningen, slik at elementet får ekstra skjærstivhet og blir for stivt i bøyning (Waløen, fig.~32 og 35). Effekten blir større jo mer avlange elementene er i bjelkens lengderetning.
+
+Q4 konvergerer likevel raskere enn T3. Konvergensstudien viser at Q4 med 306 frihetsgrader har 4,0~\% feil i tuppforskyvningen, mot 13,1~\% for T3. Elementene med kvadratiske formfunksjoner (T6 og Q9) kan beskrive ren bøyning og er klart bedre for samme antall frihetsgrader.
