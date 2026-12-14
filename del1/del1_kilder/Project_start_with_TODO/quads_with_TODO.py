@@ -42,7 +42,7 @@ def gauss_points(iRule: int) -> tuple[list[float], list[float]]:
                       [0.2369268850,  0.4786286705, 0.5688888889, 0.4786286705, 0.2369268850]]
 
 
-    if iRule < 1 and iRule > 5:
+    if iRule < 1 or iRule > 5:
         sys.exit("Invalid number of integration points.")
 
     idx = iRule - 1
@@ -141,7 +141,7 @@ def quad4_Kmatrix(
     Returns:
 
         Ke : element stiffness matrix (8 x 8)
-        fe : equivalent nodal forces (4 x 1)
+        fe : equivalent nodal forces (8 x 1)
 
     """
     t = thickness
@@ -191,7 +191,7 @@ def quad4_cornerstresses(
     elDispVec: Array2D,
 ) -> list[list[float]]:
     """
-    Compute the corner stresses for all 3 corner nodes
+    Compute the corner stresses for all 4 corner nodes
 
     :param list ex: element x coordinates [x1, x2, x3, x4]
     :param list ey: element y coordinates [y1, y2, y3, y4]
@@ -210,7 +210,7 @@ def quad4_cornerstresses(
 
     for i in range(4):
         B, detJ = quad4_Bmatrix(xi_eta_corner[i][0], xi_eta_corner[i][1], ex, ey)
-        stress = D @ (B @ elDispVec)
+        stress = (D @ (B @ elDispVec)).flatten()
         cornerStresses.append([stress[0], stress[1], stress[2]])
 
     return cornerStresses
