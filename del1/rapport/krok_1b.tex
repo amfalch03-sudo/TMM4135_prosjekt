@@ -1,0 +1,85 @@
+\subsection{Oppgave 1b -- FE-modell}\label{sec:1b}
+
+\subsubsection{Geometri og materiale}
+{Geometrien til kroken er importert fra en CAD-modell av DIN 7540 nr.~25. Modellen er delt opp med partisjoner, slik at lastflatene i øyet og i bunnen av gapet kan defineres som egne flater. Det er brukt en lineær-elastisk og isotrop materialmodell for 34CrNiMo6 med $E = \SI{210}{GPa}$ og $\nu = 0{,}3$. Analysen er lineær (statisk, små deformasjoner), så plastisitet er ikke tatt med. Flyt og brudd vurderes i stedet ved å sammenligne spenningene med $f_y$ og $f_u$.}
+
+\subsubsection{Elementvalg og elementnett}
+{Kroken har en kompleks, krum geometri som er vanskelig å dele opp i heksaedre. Nettet er derfor laget med kvadratiske tetraederelementer (C3D10), som har ti noder og kvadratisk forskyvningsfelt. Det gjør at de kan beskrive bøyning og spenningsgradienter godt, i motsetning til lineære tetraedre (C3D4), som er for stive. Nettet er laget med global elementstørrelse \SI{6}{mm} (figur~\ref{fig:s_krok_mesh}).}
+
+\subsubsection{Last og randbetingelser}
+Kroken belastes med to like store og motsatt rettede laster på $F = \SI{10}{kN}$, som vist i figur~\ref{fig:s_krok_last_rb}. Lasten nede er lagt på bunnen av gapet og virker nedover, $(0,-1,0)$. Lasten oppe er lagt på den øvre delen av øyet og virker oppover, $(0,1,0)$. Begge er modellert som jevnt fordelte flatelaster (\textit{surface traction}). Flatelasten er funnet ved å dele kraften på arealet av lastflaten, målt med \textit{Query $\rightarrow$ Mass properties} i Abaqus:
+\begin{align}
+  q_{\text{bunn}} &= \frac{F}{A_{\text{bunn}}} = \frac{\SI{10000}{N}}{\SI{807.2}{mm^2}} = \SI{12.39}{MPa},\\
+  q_{\text{topp}} &= \frac{F}{A_{\text{topp}}} = \frac{\SI{10000}{N}}{\SI{628}{mm^2}} = \SI{15.92}{MPa}.
+\end{align}
+
+Siden de to lastene er like store og motsatt rettet, er kroken i likevekt fra lastene alene. Randbetingelsene skal derfor bare hindre stivlegemebevegelse, altså tre translasjoner og tre rotasjoner, og ikke ta opp last. De er lagt i tre enkeltpunkter:
+\begin{itemize}
+  \item \textit{Fix\_XYZ} (punkt i øyet): $u_x = u_y = u_z = 0$. Låser de tre translasjonene.
+  \item \textit{Fix\_XZ} (punkt i bunnen av gapet): $u_x = u_z = 0$. Punktet ligger rett under øyet og hindrer rotasjon om $x$- og $z$-aksen. Det kan bevege seg fritt i lastretningen $y$.
+  \item \textit{Fix\_Z} (punkt på spissen): $u_z = 0$. Spissen ligger til siden for linja mellom de to andre punktene og hindrer dermed den siste rotasjonen, om $y$-aksen.
+\end{itemize}
+Dette er et 3-2-1-oppsett med seks låste frihetsgrader, akkurat nok til å fjerne stivlegemebevegelse uten å overbestemme modellen. Siden $u_y$ er fri i gapet, kan kroken strekke seg fritt mellom lastene. Hadde flere frihetsgrader vært låst, kunne randbetingelsene tatt opp en del av lasten og gitt kunstige spenninger rundt opplagrene.
+
+\begin{figure}[!htb]
+  \centering
+  \begin{subfigure}{0.38\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{/krok_mesh.png}
+    \caption{Elementnett, 6~mm.}
+    \label{fig:s_krok_mesh}
+  \end{subfigure}\hspace{1cm}
+  \begin{subfigure}{0.38\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{/krok_last_rb.png}
+    \caption{Last (rosa) og randbetingelser (oransje).}
+    \label{fig:s_krok_last_rb}
+  \end{subfigure}
+  \caption{FE-modellen av løftekroken.}
+  \label{fig:s_krok_modell}
+\end{figure}
+
+\subsubsection{Konvergensstudie}
+I elementmetoden er løsningen en tilnærming som avhenger av nettet. En konvergensstudie viser om resultatet er uavhengig av elementstørrelsen. Modellen er kjørt med global elementstørrelse 8, 6, 4 og \SI{2}{mm}, og maks Mises-spenning er fulgt, siden det er denne som brukes i flytvurderingen. Spenning konvergerer tregere enn forskyvning fordi spenningene beregnes fra den deriverte av forskyvningsfeltet. De er derfor mer følsomme for et grovt nett, særlig der spenningsgradienten er stor, som på innsiden av kroken.
+
+\begin{table}[!htb]
+  \centering
+  \caption{Konvergensstudie for løftekroken ved $F = \SI{10}{kN}$.}
+  \label{tab:s_konvergens_krok}
+  \begin{tabular}{ccc}
+    \toprule
+    Elementstørrelse [mm] & Maks Mises [MPa] & Endring fra forrige [\%]\\
+    \midrule
+    8  & 143,5 & --\\
+    6  & 145,6 & $+1{,}5$\\
+    4  & 147,0 & $+1{,}0$\\
+    2  & 146,8 & $-0{,}1$\\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Fra \SI{4}{mm} til \SI{2}{mm} endres maksimalspenningen med bare \SI{0.1}{\%}, og løsningen regnes derfor som konvergert. Med \SI{6}{mm} ligger maksimalspenningen omtrent \SI{1}{\%} under den konvergerte verdien, noe som er godt innenfor usikkerheten i geometri og last. Nettet med \SI{6}{mm} er derfor brukt videre, fordi det gir tilstrekkelig nøyaktighet med vesentlig kortere regnetid. Som figur~\ref{fig:s_krok_mises} viser, ligger maksimalspenningen på innsiden av krokkroppen for alle nettene og flytter seg ikke nevneverdig når nettet forfines. Det tyder på at toppen er reell og ikke skyldes enkelte dårlige elementer.
+
+\begin{figure}[!htb]
+  \centering
+  \begin{subfigure}{0.48\textwidth}
+    \includegraphics[width=\textwidth,trim=0 0 0 70,clip]{/krok_mises_8mm.png}
+    \caption{8~mm}
+  \end{subfigure}\hfill
+  \begin{subfigure}{0.48\textwidth}
+    \includegraphics[width=\textwidth]{/krok_mises_6mm.png}
+    \caption{6~mm}
+  \end{subfigure}
+
+  \vspace{0.5em}
+  \begin{subfigure}{0.48\textwidth}
+    \includegraphics[width=\textwidth,trim=0 0 0 70,clip]{/krok_mises_4mm.png}
+    \caption{4~mm}
+  \end{subfigure}\hfill
+  \begin{subfigure}{0.48\textwidth}
+    \includegraphics[width=\textwidth,trim=0 0 0 70,clip]{/krok_mises_2mm.png}
+    \caption{2~mm}
+  \end{subfigure}
+  \caption{Von Mises-spenning [MPa] ved $F = \SI{10}{kN}$ for ulike elementstørrelser.}
+  \label{fig:s_krok_mises}
+\end{figure}

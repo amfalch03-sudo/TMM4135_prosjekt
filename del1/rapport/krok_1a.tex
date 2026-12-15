@@ -1,0 +1,211 @@
+\subsection{Oppgave 1a -- Analytisk overslagsberegning}\label{sec:1a}
+
+\subsubsection{Modell og antagelser}
+\paragraph{Ytre krefter.}
+Kroken belastes av en vertikal last $F$ som virker i bunnen av krokens bøyde del, og holdes oppe i øyet øverst. Ettersom kroken er i statisk likevekt, gir kraftlikevekt i vertikal retning at kraften i opphenget er like stor som lasten:
+
+\begin{equation}
+  \sum F_y = 0 \;\Rightarrow\; F_{\text{oppheng}} = F_{\text{last}} = F .
+\end{equation}
+
+Krokens egenvekt er neglisjert, siden den er svært liten sammenlignet med den påførte lasten. Dynamiske effekter som støt og sperrefall er heller ikke tatt med, slik at lasten betraktes som statisk.
+
+\paragraph{Snittkrefter.}
+Kroken modelleres som en krum bjelke med senterlinjeradius $r_c$. Et snitt med vinkel $\theta$ målt fra lastens virkelinje må overføre en normalkraft $N$, en skjærkraft $V$ og et bøyemoment $M$ for at delen på hver side skal være i likevekt:
+
+\begin{equation}
+  N(\theta)=F\sin\theta,\qquad V(\theta)=F\cos\theta,\qquad M(\theta)=F\,r_c\sin\theta ,
+\end{equation}
+
+Momentet $M$ og normalkraften $N$ blir begge størst for $\theta = 90^\circ$, mens skjærkraften da er null. Snitt B--B ligger i denne posisjonen og er derfor det kritiske snittet. Momentet virker slik at det forsøker å rette ut kroken. Innsiden av kroken, som vender mot lasten, får derfor strekk, mens utsiden får trykk. Normalkraften gir i tillegg strekk over hele tverrsnittet og øker spenningen på innsiden ytterligere.
+
+\paragraph{Mål og materialdata.}
+Målene på kroken er hentet fra tegning 711\_30043900\_25, vist i figur~\ref{fig:krok_maal}. Materialdata er gitt i oppgaveteksten og oppsummert i tabell~\ref{tab:materialdata}.
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics[width=0.5\textwidth]{/krok_maal.png}
+  \caption{Mål på løftekrok DIN 7540 nr.~25, fra tegning 711\_30043900\_25.}
+  \label{fig:krok_maal}
+\end{figure}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Materialdata for kroken (34CrNiMo6), fra oppgaveteksten.}
+  \label{tab:materialdata}
+  \begin{tabular}{lll}
+    \toprule
+    Egenskap & Symbol & Verdi \\
+    \midrule
+    Elastisitetsmodul & $E$ & 210\,GPa \\
+    Tverrkontraksjonstall & $\nu$ & 0{,}3 \\
+    Flytegrense & $f_y$ & 800\,MPa \\
+    Bruddgrense & $f_u$ & 900\,MPa \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsubsection{Tverrsnittsdata, snitt B--B}
+Snittet modelleres som et trapes med radiell høyde $h=\SI{42.5}{mm}$, bredde
+$b_1=\SI{28}{mm}$ ved indre fiber (mot gapet, $r_i=\SI{25}{mm}$) og $b_2\approx\SI{11}{mm}$
+ved ytre fiber ($r_o = r_i + h = \SI{67.5}{mm}$).
+
+\begin{align}
+A &= \frac{h(b_1+b_2)}{2} = \frac{42{,}5\,(28+11)}{2} = \SI{828.8}{mm^2}\\
+y_i &= \frac{h\,(b_1+2b_2)}{3(b_1+b_2)} = \frac{42{,}5\,(28+22)}{3\cdot 39} = \SI{18.16}{mm}\\
+r_c &= r_i + y_i = \SI{43.16}{mm},\qquad y_o = h - y_i = \SI{24.34}{mm}\\
+I &= \frac{h^3(b_1^2+4b_1b_2+b_2^2)}{36(b_1+b_2)}
+   = \frac{42{,}5^3\,(784+1232+121)}{36\cdot 39} = \SI{1.168e5}{mm^4}
+\end{align}
+Her er $y_i$ og $y_o$ avstanden fra tyngdepunktet til henholdsvis indre og ytre fiber, og
+$I$ er annet arealmoment om tyngdepunktsaksen.
+
+\subsubsection{Spenninger i B--B}
+Normalspenningen fra normalkraft er $\sigma = N/A$ \parencite[kap.~11]{felippa}, og
+bøyespenningen fra Bernoulli--Euler-bjelketeori er $\sigma = My/I$
+\parencite[kap.~12.3.5]{felippa}. Siden materialet er lineært elastisk, kan bidragene
+superponeres. Med $N = F$ og $M = F\,r_c$ gir Navier
+\begin{equation}
+  \sigma(y) = \frac{N}{A} + \frac{M\,y}{I},
+\end{equation}
+med $y$ positiv mot gapet. I indre og ytre fiber blir dette
+\begin{align}
+\sigma_i &= \frac{F}{A} + \frac{F\,r_c\,y_i}{I}
+          = F\left(\frac{1}{828{,}8} + \frac{43{,}16\cdot 18{,}16}{\num{1.168e5}}\right)
+          = \num{7.92e-3}\,F \quad [\si{MPa},\ F \text{ i } \si{N}]\\
+\sigma_o &= \frac{F}{A} - \frac{F\,r_c\,y_o}{I}
+          = F\left(\frac{1}{828{,}8} - \frac{43{,}16\cdot 24{,}34}{\num{1.168e5}}\right)
+          = -\num{7.78e-3}\,F
+\end{align}
+
+Med referanselasten $F = 10$\,kN, som er den samme lasten som er brukt i FE-analysen, blir spenningene i snitt B--B etter Navier:
+\begin{align}
+  \sigma_i &= 7{,}92\cdot10^{-3}\,\mathrm{mm^{-2}} \cdot 10\,000\,\mathrm{N} = 79{,}2\,\mathrm{MPa} \quad \text{(innside, strekk)},\\
+  \sigma_o &= -7{,}78\cdot10^{-3}\,\mathrm{mm^{-2}} \cdot 10\,000\,\mathrm{N} = -77{,}8\,\mathrm{MPa} \quad \text{(utside, trykk)}.
+\end{align}
+Spenningsfordelingen er tilnærmet symmetrisk om tyngdepunktet, fordi Naviers formel antar lineær fordeling. Som vist i neste avsnitt endres dette når krumningen tas med.
+
+\subsubsection{Korreksjon for krumning (Winkler--Bach)}\label{sec:winkler}
+Naviers formel forutsetter en rett bjelke. Kroken er sterkt krum, ettersom
+tyngdepunktsradien $r_c = \SI{43.2}{mm}$ er av samme størrelsesorden som snitthøyden
+$h = \SI{42.5}{mm}$. I en krum bjelke er fibrene på innsiden kortere enn på utsiden. Når
+snittet roterer, gir samme forlengelse derfor større tøyning på innsiden. Spenningen
+fordeler seg hyperbolsk over snittet, og nøytralaksen forskyves fra tyngdepunktet inn mot
+krumningssenteret. For å anslå hvor stor denne effekten er, er spenningen i B--B også
+beregnet med krum bjelke-teori (Winkler--Bach).
+
+\paragraph{Nøytralaksens radius.} For en krum bjelke ligger nøytralaksen (ren bøyning) på
+radien
+\begin{equation}
+  r_n = \frac{A}{\displaystyle\int_A \frac{\mathrm{d}A}{r}} .
+\end{equation}
+For trapeset, der bredden varierer lineært fra $b_1$ ved $r_i$ til $b_2$ ved $r_o$, blir
+integralet
+\begin{align}
+  \int_A \frac{\mathrm{d}A}{r}
+  &= \frac{b_1 r_o - b_2 r_i}{h}\,\ln\frac{r_o}{r_i} - (b_1 - b_2) \nonumber\\
+  &= \frac{28\cdot 67{,}5 - 11\cdot 25}{42{,}5}\,\ln\frac{67{,}5}{25} - (28 - 11)
+   = \SI{20.74}{mm}
+\end{align}
+som gir
+\begin{equation}
+  r_n = \frac{828{,}8}{20{,}74} = \SI{39.95}{mm},
+  \qquad e = r_c - r_n = 43{,}16 - 39{,}95 = \SI{3.21}{mm} .
+\end{equation}
+Nøytralaksen ligger altså \SI{3.2}{mm} nærmere krumningssenteret enn tyngdepunktet.
+
+\paragraph{Spenninger.} Med normalkraften $N = F$ i tyngdepunktet og momentet $M = F r_c$
+om tyngdepunktet er normalspenningen i radius $r$
+\begin{equation}
+  \sigma(r) = \frac{N}{A} + \frac{M\,(r_n - r)}{A\,e\,r} ,
+\end{equation}
+der fortegnet er valgt slik at momentet, som forsøker å rette ut kroken, gir strekk på
+innsiden. Ved $F = \SI{10}{kN}$ er $M = \num{10000}\cdot 43{,}16 = \SI{4.316e5}{Nmm}$, og
+\begin{align}
+  \sigma_i &= \frac{\num{10000}}{828{,}8}
+            + \frac{\num{4.316e5}\,(39{,}95 - 25)}{828{,}8\cdot 3{,}21\cdot 25}
+            = 12{,}1 + 97{,}0 = \SI{109}{MPa}\\
+  \sigma_o &= \frac{\num{10000}}{828{,}8}
+            - \frac{\num{4.316e5}\,(67{,}5 - 39{,}95)}{828{,}8\cdot 3{,}21\cdot 67{,}5}
+            = 12{,}1 - 66{,}2 = \SI{-54}{MPa}
+\end{align}
+
+Krumningen øker spenningen i indre fiber med nesten 40\,\% og reduserer trykket i ytre
+fiber med ca.\ 30\,\% sammenlignet med Navier. Navier er derfor ikke konservativ for denne
+kroken. Winkler--Bach er det beste håndberegningsestimatet, og det er dette som
+sammenlignes med FE i oppgave~1c.
+
+\subsubsection{Løftekapasitet}
+Modellen er lineær, så spenningen er proporsjonal med lasten. Kapasiteten finnes derfor ved
+å skalere referanselasten $F_{\text{ref}} = \SI{10}{kN}$ til spenningen i indre fiber når
+materialgrensen:
+\begin{equation}
+  F_{\text{grense}} = F_{\text{ref}}\cdot\frac{f}{\sigma_i(F_{\text{ref}})} .
+\end{equation}
+
+\paragraph{Flyt (varig deformasjon), $\sigma_i = f_y = \SI{800}{MPa}$.}
+\begin{align}
+  \text{Navier:}\quad
+  F_y &= \SI{10}{kN}\cdot\frac{800}{79{,}2} \approx \SI{101}{kN}\;(\approx\SI{10.3}{t})\\
+  \text{Winkler--Bach:}\quad
+  F_y &= \SI{10}{kN}\cdot\frac{800}{109{,}1} \approx \SI{73}{kN}\;(\approx\SI{7.5}{t})
+\end{align}
+Ved disse lastene er spenningen i ytre fiber $\sigma_o \approx -77{,}8\cdot 10{,}1
+\approx \SI{-786}{MPa}$ etter Navier, men bare $\sigma_o \approx -54{,}1\cdot 7{,}33
+\approx \SI{-397}{MPa}$ etter Winkler--Bach. Med krum bjelke-teori er utsiden altså langt
+unna flyt når innsiden begynner å flyte.
+
+\paragraph{Brudd, $\sigma_i = f_u = \SI{900}{MPa}$.}
+\begin{align}
+  \text{Navier:}\quad
+  F_u &= \SI{10}{kN}\cdot\frac{900}{79{,}2} \approx \SI{114}{kN}\;(\approx\SI{11.6}{t})\\
+  \text{Winkler--Bach:}\quad
+  F_u &= \SI{10}{kN}\cdot\frac{900}{109{,}1} \approx \SI{82}{kN}\;(\approx\SI{8.4}{t})
+\end{align}
+Bruddlasten er et elastisk estimat, og det er konservativt. Når indre fiber begynner å flyte,
+tar resten av tverrsnittet over mer av lasten (plastisk omfordeling). Kroken kan derfor bære
+en del mer enn dette før brudd, men den vil da ha fått varig deformasjon.
+
+\subsubsection{Snitt A--A (skjær)}
+\begin{align}
+A_{AA} &= \frac{36{,}5\,(28+11)}{2} = \SI{711.8}{mm^2},\qquad
+\tau_{\max} \approx 1{,}5\,\frac{F}{A_{AA}}\\
+\tau_y &= \frac{f_y}{\sqrt{3}} = \SI{461.9}{MPa}
+\;\Rightarrow\; F \approx \frac{\tau_y A_{AA}}{1{,}5} \approx \SI{219}{kN}
+\end{align}
+A--A er ikke dimensjonerende, siden skjærkapasiteten er omtrent tre ganger høyere enn
+flytlasten i B--B. I praksis er området preget av kontakttrykket fra lasten som ligger i
+bunnen av gapet. Det gir en lokal, tredimensjonal spenningstilstand som enkel skjærteori ikke
+fanger opp. Dette kontrolleres i FE-analysen.
+
+\subsubsection{Oppsummering}
+\begin{table}[htbp]
+  \centering
+  \caption{Analytiske resultater for løftekroken. Spenninger ved $F = \SI{10}{kN}$.}
+  \label{tab:kapasitet}
+  \begin{tabular}{lcc}
+    \toprule
+    & Navier (rett bjelke) & Winkler--Bach (krum bjelke)\\
+    \midrule
+    Indre fiber B--B, $\sigma_i$ [MPa] & $+79$ & $+109$\\
+    Ytre fiber B--B, $\sigma_o$ [MPa]  & $-78$ & $-54$\\
+    Flytlast, B--B [kN] (t) & 101 (10,3) & 73 (7,5)\\
+    Bruddlast, elastisk, B--B [kN] (t) & 114 (11,6) & 82 (8,4)\\
+    \midrule
+    Skjærflyt, A--A [kN] (t) & \multicolumn{2}{c}{219 (22)}\\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Snitt B--B er dimensjonerende. Det beste analytiske anslaget for løftekapasiteten er
+\SI{73}{kN} (ca.\ \SI{7.5}{t}) ved flyt, fra Winkler--Bach.
+
+\paragraph{Usikkerheter og begrensninger.}
+Håndberegningen bygger på flere forenklinger som gir usikkerhet i resultatet:
+\begin{itemize}
+  \item \textbf{Krumning.} Kroken er sterkt krum, med $h/r_c \approx 1$. Navier forutsetter en rett bjelke og forventes derfor å undervurdere strekkspenningen på innsiden. Winkler--Bach tar hensyn til krumningen, og FE-analysen forventes å ligge nærmere denne, men noe høyere, fordi den også fanger opp den virkelige tverrsnittsformen.
+  \item \textbf{Tverrsnitt.} Snitt B--B er idealisert som et trapes, mens det virkelige tverrsnittet er avrundet. Bredden $b_2$ er ikke oppgitt på tegningen og er målt i skala. En liten feil i $b_2$ påvirker både arealet, tyngdepunktet og treghetsmomentet, og dermed spenningene direkte.
+  \item \textbf{Toleranser.} Smidde kroker har toleranser på målene, så den virkelige kroken kan avvike noe fra de nominelle målene som er brukt.
+  \item \textbf{Lastidealisering.} Lasten er antatt å virke som en punktlast på senterlinjen. I virkeligheten fordeles den over en kontaktflate, for eksempel fra et tau eller en sjakkel, noe som gir lokale kontaktspenninger som ikke er med i bjelketeorien.
+  \item \textbf{Øyet er ikke kontrollert.} Håndberegningen ser bare på snitt A--A og B--B. Øyet, der kroken henges opp, er ikke kontrollert analytisk og vurderes i stedet i FE-analysen.
+\end{itemize}

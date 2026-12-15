@@ -2,6 +2,7 @@
 
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
+\usepackage{lmodern}
 \usepackage[norsk]{babel}
 \usepackage{amsmath,amssymb}
 \usepackage{graphicx}
@@ -9,12 +10,19 @@
 \usepackage{caption}
 \usepackage[margin=2.5cm]{geometry}
 \usepackage[hidelinks]{hyperref}
+\usepackage{booktabs}      % \toprule, \midrule
+\usepackage{siunitx}       % \SI{10}{kN}
+\sisetup{output-decimal-marker={,}}
+\usepackage{subcaption}    % figurer side om side
+\usepackage{xcolor}
+\usepackage[backend=biber,style=ieee]{biblatex}
+\addbibresource{references.bib}
 
 \graphicspath{{../figurer/}{figurer/}}
 
 \title{TMM4135 Dimensjonering basert på elementmetoden\\[0.3em]
 \large Deloppgave 1: Implementering av skiveelementer}
-\author{Adrian Falch \and Kasper Engeset \and Sigurd Molberg \and Tor Jakob Vatnedal}
+\author{Adrian Falch \and Kasper Engeset \and Sigurd Molberg, 10119 \and Tor Jakob Vatnedal}
 \date{\today}
 
 \begin{document}
@@ -25,5 +33,18 @@
 \input{q4}
 % \input{q9}
 % \input{konvergens}
+
+\clearpage
+\part*{Del 2: FE-analyse i Abaqus}
+\addcontentsline{toc}{part}{Del 2: FE-analyse i Abaqus}
+\section*{Innledning}
+I denne delen analyseres to konstruksjonsdeler: en løftekrok etter DIN 7540 nr.~25 og medbringerplata i et planetgir fra Lyng Motor AS. For hver del gjøres først en analytisk overslagsberegning, og deretter en FE-analyse i Abaqus. Til slutt sammenlignes resultatene fra de to metodene.
+\section{Løftekrok}
+\input{krok_1a}
+\input{krok_1b}
+\input{krok_1c}
+\input{krok_1a}
+\input{krok_1b}
+\input{krok_1c}
 
 \end{document}
