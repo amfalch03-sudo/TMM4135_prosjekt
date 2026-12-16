@@ -1,0 +1,276 @@
+\subsection{Problembeskrivelse}
+Medbringerplata sitter i siste trinn av et tretrinns planetgir. Giret girer ned turtallet fra en elektromotor fra Lyng Motor AS. Plata bærer planethjulsakslingene og fører girets utgående moment, $M_0 = 500$~Nm, videre ut av giret. 
+
+Plata er maskinert ut av stangemne i Ovako 280, med overflate tilsvarende findreid. Materialdata:
+\begin{table}[H]
+    \centering
+    \begin{tabular}{c|c|c|c|c}
+         & E [GPa] & $\nu$ & $f_y$ [MPa] & $f_u$ [MPa]\\
+         & 210 & 0,3 & 450 & 550--750 \\
+    \end{tabular}
+    \caption{Materialdata for medbringerplata}
+    \label{tab:placeholder}
+\end{table}
+
+\subsection{Kraftoverføring og lastantakelser}
+Det utgående momentet tas opp av de tre planethjulsakslingene, som står på radien $R_R$. Som i figur 3 i oppgaveteksten forutsettes det at bare tangentialkraften overføres til akslingene. Momentlikevekt gir den totale tangentielle kraften på hver aksling, $F_t = M_0/(3R_R)$.
+
+Hver aksling er lagret i både indre og ytre skive, med avstand $l$ mellom dem. Den ytre skiva vil sannsynligvis gi etter på grunn av deformasjon i skiva og ribbene. Da flytter kraftens angrepspunkt seg mot den indre skiva. Det konservative valget blir derfor $x= \frac{l}{2}$, altså at hver skive tar halvparten av kraften:
+\begin{align}
+    F_t &= \frac{M_0}{3R_R} = \frac{500\,000~\text{Nmm}}{3 \cdot 31{,}5~\text{mm}} \approx 5\,291~\text{N} \\
+    F_R &= \frac{1}{2} \cdot \frac{M_0}{3R_R} = \frac{500\,000~\text{Nmm}}{6 \cdot 31{,}5~\text{mm}} \approx 2\,646~\text{N}
+\end{align}
+Her er $R_R = 31{,}5$~mm og $l = 33{,}5$~mm, målt i FE-modellen.
+
+\subsection{Oppgave 2a -- Problemstilling og feilmodi}
+Medbringerplata er det eneste leddet som fører momentet fra planethjulene ut av giret. Svikter plata, stopper kraftoverføringen helt. Plata må derfor tåle $M_0 = 500$~Nm uten varig deformasjon. Den må heller ikke deformeres så mye at planethjulsakslingene kommer ut av linje.
+
+Waløens liste over feilmodi brukes som utgangspunkt (\cite{waloen}):
+
+\begin{description}
+    \item[Flyting -- aktuell.] Den viktigste feilmoden ved statisk last. Spenningen i ribbene estimeres analytisk i oppgave 2b og kontrolleres med FE i oppgave 2c mot $f_y = 450$~MPa. Spenningskonsentrasjoner i skarpe innvendige hjørner vurderes særskilt.
+    \item[Brudd -- dekkes av flyting.] Stålet er duktilt, så lasten som gir brudd ligger godt over lasten som gir flyting. Er plata trygg mot flyting, er den også trygg mot brudd ved statisk last.
+    \item[Instabilitet -- ikke aktuell.] Ribbene er korte ($l=33{,}5$~mm) og belastes hovedsakelig i bøyning og skjær, ikke i aksialt trykk. Knekking og bukling er derfor ikke realistiske feilmodi. 
+    \item[Stor elastisk deformasjon -- aktuell.] Nedbøying av ytre skive og ribbene gjør at planethjulet kommer skjevt, slik at lasten fordeles ujevnt langs tennene. Nedbøyingen estimeres analytisk i oppgave 2b og kontrolleres med FE.
+    \item[Utmatting -- aktuell, men vurderes ikke.] Lasten varierer ved start, stopp og lastendringer. Lastspekter og levetidskrav er ikke oppgitt, så en utmattingsberegning gjøres ikke. Skarpe hjørner er uheldige for utmatting, mens den findreide overflaten er gunstig.  
+    \item[Store svingninger (resonans) -- ikke vurdert.] Ettersom turtall ikke er oppgitt, ser vi bort fra dette. 
+    \item[Siging (kryp) -- ikke aktuell.] Kryp i stål blir først aktuelt ved flere hundre grader, noe som vi antar ikke er tilfelle her. 
+    \item[Slitasje -- ikke aktuelt for plata.] Slitasje gjelder først og fremst tenner og lagre, og påvirker ikke platas bæreevne direkte. 
+\end{description}
+
+Feilmodiene som vurderes videre, er flyting og stor elastisk deformasjon. Treghetsmoment, spenninger og nedbøyinger i ribbene estimeres i oppgave~2b, og spenninger og deformasjoner for begge versjonene beregnes i oppgave~2c.
+
+\subsection{Oppgave 2b -- Analytisk beregningsmodell}
+\subsubsection{Kraft per ribbe}
+Halvparten av det utgående momentet, $\frac{1}{2}M_0 = 250$~Nm, går fra planethjulsakslingene inn i ytre skive og videre gjennom de tre ribbene til indre skive. Ribbene står på radien $R_\text{ribbe} = 31{,}5$~mm, målt fra girets senterakse til midt i ribbetykkelsen. Kraften på ribba blir:
+\begin{equation}
+    F = \frac{\frac{1}{2}M_0}{3R_\text{ribbe}} = \frac{250\, 000~\text{Nmm}}{3\cdot31{,}5~\text{mm}}\approx2\,646~\text{N} \label{eq:F_ribbe}
+\end{equation}
+Kraften virker tangentielt, og ribbene bøyes derfor i omkretsretningen. 
+\subsubsection{Tverrsnittsdata}
+Ribba er en ringsektor med indre radius $r_i = 25{,}5$~mm, ytre radius $r_y = 37{,}5$~mm (tykkelse $t = 12$~mm) og åpningsvinkel $\Delta\theta = 31{,}7^\circ$ ($\alpha = \Delta\theta/2 = 0{,}277$~rad).
+Bredden er dermed 13,9~mm innerst og 20,5~mm ytterst. Bredden er målt i FE-nettet midt på ribba, der tverrsnittet er konstant. Nær skivene blir ribba bredere.
+For bøyning i omkretsretningen er det bredden som er «høyden» i bøyingen. Treghetsmomentet om ribbas radielle symmetriakse er 
+\begin{align}
+    A &= \tfrac{1}{2}\Delta\theta\,(r_y^2 - r_i^2) \approx 209~\text{mm}^2, \\
+    I &= \frac{r_y^4 - r_i^4}{4}\left(\alpha - \sin\alpha\cos\alpha\right) \approx 5\,420~\text{mm}^4, \\
+    W &= \frac{I}{r_y \sin\alpha} = \frac{5\,420}{10{,}25} \approx 528~\text{mm}^3.
+\end{align}
+
+\subsubsection{Beregningsmodeller}
+Indre skive er tykk og antas stiv. Ribba modelleres som en bjelke med lengde $l = 33{,}5$~mm mellom skivene, og to grensetilfeller undersøkes:
+\begin{itemize}
+    \item \textbf{Modell A, myk ytre skive:} ytre skive gir ingen innspenning, og ribba er en utkraget bjelke
+    som er fast i indre skive.
+    \item \textbf{Modell B, stiv ytre skive:} begge ender er låst for rotasjon, men ytre ende kan forskyves.
+\end{itemize}
+\begin{align}
+    \text{Modell A:}\quad M_{\max} &= F l, & \sigma &= \frac{F l}{W}, & y &= \frac{F l^3}{3EI}, \\
+    \text{Modell B:}\quad M_{\max} &= \frac{F l}{2}, & \sigma &= \frac{F l}{2W}, & y &= \frac{F l^3}{12EI}.
+\end{align}
+
+Største skjærspenning er $\tau_{\max} \approx 1{,}5\,F/A$.
+
+\begin{table}[h]
+\centering
+\caption{Analytiske resultater for én ribbe ($F = 2\,646$~N, $l = 33{,}5$~mm, $E = 210$~GPa).}
+\label{tab:analytisk}
+\begin{tabular}{|l|c|c|}
+\hline
+ & Modell A (myk ytre skive) & Modell B (stiv ytre skive) \\
+\hline
+Største moment [Nmm] & 88\,600 & 44\,300 \\
+Bøyespenning ved roten [MPa] & 168 & 84 \\
+Skjærspenning $\tau_{\max}$ [MPa] & 19 & 19 \\
+Nedbøyning $y$ [mm] & 0,029 & 0,007 \\
+\hline
+\end{tabular}
+\end{table}
+Den fullstendige håndberegningen er vist i vedlegg~\ref{app:handberegning}.
+Den virkelige ytre skiva er verken helt myk eller helt stiv, så bøyespenningen ved roten forventes å ligge mellom 84 og 168~MPa, og nedbøyingen mellom 0,007 og 0,029~mm. Begge modellene gir spenninger godt under $f_y = 450$~MPa. Ribba er kort i forhold til bredden ($l/b \approx 2$),
+så bjelketeorien er en grov tilnærming. Skjærdeformasjon er ikke tatt med, og nedbøyningen blir derfor noe
+for liten.
+
+\subsection{Oppgave 2c -- FE-analyse}
+
+\subsubsection{Elementvalg}
+Som for kroken i oppgave~1b er plata modellert med kvadratiske tetraederelementer (C3D10). Geometrien har hull, krumme flater og avrundinger og er vanskelig å dele opp i heksaedre.
+
+\subsubsection{Last og fastholding}
+Lasten er lagt som flatelast i akslingshullene. I versjon~a er hvert hull i begge skivene belastet tangentielt, slik at hver skive får $\tfrac{1}{2}M_0 = 250$~Nm. Plata er fastholdt i senterhullet, der akslingstappen overfører momentet ut (figur~\ref{fig:a_opplager}).
+I versjon~b går halvparten av momentet rett ut gjennom de forlengede planethjulsakslingene og belaster ikke plata. Bare hullene i ytre skive er derfor belastet (250~Nm), og plata er fastholdt i de tre hullene i indre skive, der akslingene går videre ut (figur~\ref{fig:b_opplager}).
+
+Hvert belastet hull får kraften $F_R \approx 2\,646$~N, jevnt fordelt over hullflaten. Som kontroll ble reaksjonsmomentet om girets akse summert: 502~Nm i versjon~a og 251~Nm i versjon~b, som stemmer med henholdsvis $M_0$ og $\tfrac{1}{2}M_0$.
+
+
+
+
+\begin{figure}[h]
+    \centering
+    \begin{subfigure}{0.48\textwidth}
+        \includegraphics[width=\textwidth]{Figures/versjon_a_7_randbetingelse.png}
+        \caption{Versjon a: fastholding i senterhullet}
+        \label{fig:a_opplager}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.48\textwidth}
+        \includegraphics[width=\textwidth]{Figures/versjon_b_7_randbetingelse.png}
+        \caption{Versjon b: fastholding i hullene i indre skive}
+        \label{fig:b_opplager}
+    \end{subfigure}
+    \caption{Randbetingelser: versjon a er fast i senterhullet, versjon b i hullene i indre skive}
+    \label{fig:opplager}
+\end{figure}
+
+
+\subsubsection{Resultater og konvergens}
+
+Tabell~\ref{tab:konv_a} og \ref{tab:konv_b} viser konvergensstudien. Spenningen i ribba og den største
+forskyvningen endrer seg mindre enn 0,5~\% fra 2 til 1,5~mm nett, og 2~mm nett er derfor brukt videre.
+Største Mises-spenning i versjon~a konvergerer ikke. Årsaken er forklart i avsnitt~\ref{sec:kjerv}.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+Seed [mm] & Antall elementer & Maks Mises [MPa] & Mises i ribba [MPa] & Maks $U$ [mm] \\
+\hline
+4   & 9\,070   & 347,5 & 108,2 & 0,175 \\
+3   & 21\,180  & 349,8 & 108,6 & 0,176 \\
+2   & 62\,144  & 355,5 & 108,3 & 0,177 \\
+1,5 & 134\,322 & 359,9 & 108,2 & 0,177 \\
+\hline
+\end{tabular}
+\caption{Konvergensstudie for medbringerplata, versjon a.}
+\label{tab:konv_a}
+\end{table}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+Seed [mm] & Antall elementer & Maks Mises [MPa] & Mises i ribba [MPa] & Maks $U$ [mm] \\
+\hline
+2   & 62\,144   & 210,6 & 103,0 & 0,109 \\
+1,5 & 134\,322  & 208,0 & 102,8 & 0,109 \\
+
+\hline
+\end{tabular}
+\caption{Konvergensstudie for medbringerplata, versjon b.}
+\label{tab:konv_b}
+\end{table}
+
+Figur~\ref{fig:resultat_a} og \ref{fig:resultat_b} viser Mises-spenning og forskyvning for de to versjonene.
+Versjon~a har større forskyvning (0,18~mm) enn versjon~b (0,11~mm), fordi hele momentet går gjennom plata
+til senterhullet. I begge versjonene er ribbene og overgangen mellom ribbe og indre skive mest belastet.
+
+\begin{figure}[h]
+    \centering
+    \begin{subfigure}{0.48\textwidth}
+        \includegraphics[width=\textwidth]{Figures/Medbringerplate2mmAS.png}
+        \caption{Mises-spenning [MPa]}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.48\textwidth}
+        \includegraphics[width=\textwidth]{Figures/Medbringerplate2mmAU.png}
+        \caption{Forskyvning $U$ [mm]}
+    \end{subfigure}
+    \caption{Versjon a, 2~mm nett. Deformasjonen er skalert 100 ganger.}
+    \label{fig:resultat_a}
+\end{figure}
+
+\begin{figure}[h]
+    \centering
+    \begin{subfigure}{0.48\textwidth}
+        \includegraphics[width=\textwidth]{Figures/Medbringerplate2mmBS.png}
+        \caption{Mises-spenning [MPa]}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.48\textwidth}
+        \includegraphics[width=\textwidth]{Figures/Medbringerplate2mmBU.png}
+        \caption{Forskyvning $U$ [mm]}
+    \end{subfigure}
+    \caption{Versjon b, 2~mm nett. Deformasjonen er skalert 100 ganger.}
+    \label{fig:resultat_b}
+\end{figure}
+
+Spenningen i ribba er lest av langs en path midt på ribba (figur~\ref{fig:path}). Spenningen øker jevnt
+mot indre skive, slik bøyemomentet gjør i modell~A. Mises-spenningen er ca.~108~MPa i versjon~a og
+ca.~103~MPa i versjon~b i enden av pathen.
+
+\begin{figure}[h]
+    \centering
+    \begin{subfigure}{0.32\textwidth}
+        \includegraphics[width=\textwidth]{Figures/Medbringerplate2mm-path.png}
+        \caption{Path langs ribba}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.32\textwidth}
+        \includegraphics[width=\textwidth]{Figures/Medbringerplate2mmA-plot.png}
+        \caption{Mises langs pathen, versjon a [MPa]}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.32\textwidth}
+        \includegraphics[width=\textwidth]{Figures/Medbringerplate2mmB-plot.png}
+        \caption{Mises langs pathen, versjon b [MPa]}
+    \end{subfigure}
+    \caption{Mises-spenning langs ribba. Avstand langs pathen i mm.}
+    \label{fig:path}
+\end{figure}
+
+\subsubsection{Vurdering av spenningene og kjervvirkning}\label{sec:kjerv}
+Største Mises-spenning i versjon~a (ca.~355~MPa ved 2~mm nett) ligger i kanten av senterhullet, der plata er fastholdt (figur~\ref{fig:a_maks}). En fastholding som låser alle noder i en flate, gir en kunstig spenningskonsentrasjon (singularitet) i kanten av flaten. Spenningen øker da når nettet forfines, slik tabell~\ref{tab:konv_a} viser. Denne toppen er et resultat av randbetingelsen og ikke en reell spenning i plata. I virkeligheten overføres momentet via en presspasning, og spenningen blir fordelt jevnere. 
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.6\textwidth]{Figures/Medbringerplate2mmAS-closeup.png}
+    \caption{Versjon a: maksimal Mises-spenning [MPa] ligger ved fastholdingen i senterhullet.}
+    \label{fig:a_maks}
+\end{figure}
+
+Utenom fastholdingen ligger de høyeste spenningene ved overgangen fra ribbene til indre skive, i hjørnet mot ribbas innside. Der er spenningen ca.~240~MPa i versjon~a og ca.~210~MPa i versjon~b.
+Bøyemomentet i ribbene er størst her, og hjørnet er skarpt. Spenningen ved roten er omtrent dobbelt så høy som midt på ribba (ca.~105--110~MPa). Det stemmer med modell~A, der bøyemomentet øker lineært mot innspenningen. At spenningen ved roten i tillegg ligger over modell~A (168~MPa), skyldes kjervvirkning i hjørnet. 
+
+\subsubsection{Forslag til geometriendring}\label{sec:geometri}
+Spenningen ved ribberoten kan reduseres ved å gjøre ribba bredere, slik at motstandsmomentet øker, eller ved å gjøre ytre skive stivere. Da nærmer ribba seg modell~B, og bøyemomentet ved roten kan i beste fall halveres. Vi testet også en avrunding på $R = 3$~mm der ribba møter indre skive i versjon~b, men den senket ikke spenningen ved roten. Toppen ligger litt bortenfor kanten som ble avrundet, og den er bare noe høyere enn den nominelle bøyespenningen i modell~A, så det er lite kjervvirkning å fjerne.
+
+\subsubsection{Iterasjoner}
+Under arbeidet ble modellen kjørt flere ganger. En tidlig versjon~a hadde for stort moment (ca.~800~Nm), som ble avdekket da reaksjonsmomentet ble kontrollert, og lasten ble rettet til 500~Nm. Versjon~b ble justert
+slik at bare ytre skive er belastet. Til slutt ble nettet forfinet fra 4 til 1,5~mm i konvergensstudien. Geometrien ble også endret én gang for å teste en avrunding ved ribberoten (avsnitt~\ref{sec:geometri}). 
+
+\FloatBarrier
+\subsection{Oppgave 2d -- Nøyaktighet, sammenligning og konklusjon}
+\subsubsection{Sammenligning mellom analytisk modell og FE}
+\begin{table}[h]
+\centering
+\caption[Spenninger i ribbene: analytisk og FE.]{Spenninger i ribbene: analytisk og FE. $^{*}$Nominell bøyespenning, uten kjervvirkning.}
+\label{tab:sammenligning_plate}
+\begin{tabular}{|l|c|c|c|c|}
+\hline
+ & Modell A & Modell B & FE versjon a & FE versjon b \\
+\hline
+
+Mises midt på ribba [MPa] & 84 & 33 & 108 & 103 \\
+Maks Mises ved ribberoten [MPa] & 168$^{*}$ & 84$^{*}$ & ca.~240 & ca.~210 \\
+\hline
+\end{tabular}
+\end{table}
+
+Tabell~\ref{tab:sammenligning_plate} sammenligner spenningene i ribbene fra håndberegningen og FE. Spenningen langs ribba øker mot indre skive (figur~\ref{fig:path}), slik modell A forutsetter. Ytre skive gir lite innspenning, og FE-resultatene ligner mest på modell A. Ved roten er FE-spenningen høyere enn i modell A på grunn av kjervvirkningen i hjørnet. Håndberegningen og FE peker ut det samme kritiske området og gir spenninger av samme størrelsesorden. Vi mener derfor at FE-modellen er satt opp riktig.
+
+Nedbøyningen fra tabell~\ref{tab:analytisk} kan ikke sammenlignes direkte med FE. Forskyvningen i FE (0,11--0,18~mm) tar med at hele plata vrir seg om fastholdingen, mens håndberegningen bare gir nedbøyningen av ribba i forhold til indre skive (0,007--0,029~mm). Som et grovt mål på hvor skjevt akslingene kan bli stående, gir $\varphi \approx U_{\text{maks}}/l$ ca.~$0{,}30^\circ$ i versjon~a og $0{,}19^\circ$ i versjon~b. Dette er en øvre grense, siden $U_{\text{maks}}$ også tar med rotasjonen av hele plata. Til sammenligning gir modell~A $\varphi = Fl^2/(2EI) \approx 0{,}0013$~rad $\approx 0{,}075^\circ$.
+
+Forskjellene mellom modellene har flere årsaker. Ribbene er korte ($l/b \approx 2$), så bjelketeorien er en grov tilnærming, og skjærdeformasjon og lokale effekter ved innfestingene blir ikke fanget opp. Bjelkemodellen tar bare med bøyning og skjærkraft, mens ribba i FE også får noe vridning. Det gir høyere Mises-spenning midt på ribba enn i bjelkemodellen. I tillegg er ribbetverrsnittet forenklet, og avrundingene ved endene er ikke tatt med.
+
+\subsubsection{Nøyaktighet}
+Konvergensstudien viser at forskyvninger og spenninger i ribbene er konvergert ved 2~mm nett. Toppen ved fastholdingen i versjon~a er ikke brukt i vurderingen av plata.  Den største usikkerheten ligger i randbetingelsene: en fullstendig fastholding er stivere enn den virkelige forbindelsen. Analysen er lineær-elastisk, noe som er gyldig så lenge spenningene er under flytegrensen, slik de er her.
+
+\FloatBarrier
+\subsubsection{Konklusjon}
+Med det oppgitte momentet $M_0 = 500$~Nm er den største reelle spenningen i plata ca.~240~MPa (versjon~a) og
+ca.~210~MPa (versjon~b). Den ligger ved overgangen mellom ribbe og indre skive. Det gir en margin mot flyting på ca.~1,9 for versjon~a og 2,1 for versjon~b. Forskyvningene er små, og de gir en skjevstilling av akslingene på under ca.~$0{,}3^\circ$. For å vurdere hva dette betyr for tanninngrepet, må toleransene der være kjent. 
+
+Medbringerplata er egnet til å overføre det oppgitte momentet ved statisk last, i begge versjonene.
+Utmatting er ikke vurdert. Iterasjonen i oppgave~2c viste at en avrunding ved ribberoten alene ikke senker toppen. Ved varierende last anbefales det derfor heller å gjøre ribbene bredere eller ytre skive tykkere.
+
+
