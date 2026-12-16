@@ -20,6 +20,22 @@ Mises-spenningen brukes til å vurdere flyt, siden den er flytkriteriet for et d
   \end{tabular}
 \end{table}
 
+\begin{figure}[!htb]
+  \centering
+  \begin{subfigure}{0.48\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{krok_s22_inner.png}
+    \caption{Innside: $\sigma_{22} = \SI{139.7}{MPa}$ (strekk)}
+  \end{subfigure}\hfill
+  \begin{subfigure}{0.48\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{krok_s22_ytter.png}
+    \caption{Utside: $\sigma_{22} = \SI{-53.6}{MPa}$ (trykk)}
+  \end{subfigure}
+  \caption{Normalspenning $S_{22}$ i snitt B--B fra FE-analysen, avlest med Query ved \SI{10}{kN}.}
+  \label{fig:krok_s22}
+\end{figure}
+
 \subsubsection{Løftekapasitet}
 Analysen er lineær-elastisk med små deformasjoner, så spenningene er proporsjonale med lasten. Lasten som gir en gitt spenning, kan derfor finnes ved å skalere referanselasten:
 \begin{equation}
