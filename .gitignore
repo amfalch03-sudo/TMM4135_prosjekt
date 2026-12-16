@@ -16,5 +16,3 @@ __pycache__/
 *.blg
 *.run.xml
 
-# Kompilert rapport (bygges fra main.tex)
-del1/rapport/main.pdf
