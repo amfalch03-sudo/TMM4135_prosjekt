@@ -15,6 +15,7 @@
 \sisetup{output-decimal-marker={,}}
 \usepackage{subcaption}    % figurer side om side
 \usepackage{xcolor}
+\usepackage{listings}      % kodevedlegg
 \usepackage[backend=biber,style=ieee]{biblatex}
 \addbibresource{references.bib}
 
@@ -33,10 +34,10 @@
 \tableofcontents
 \clearpage
 
-% \input{t6}
+\input{t6}
 \input{q4}
-% \input{q9}
-% \input{konvergens}
+\input{q9}
+\input{konvergens}
 
 \clearpage
 \part*{Del 2: FE-analyse i Abaqus}
@@ -49,5 +50,7 @@ I denne delen analyseres to konstruksjonsdeler: en løftekrok etter DIN 7540 nr.
 \input{krok_1c}
 
 \input{ki_deklarasjon}
+
+\input{vedlegg_kode}
 
 \end{document}

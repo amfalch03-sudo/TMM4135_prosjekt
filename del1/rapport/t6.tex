@@ -1,0 +1,79 @@
+% !TEX root = main.tex
+\section{Trekantelementer (T3 og T6)}
+\label{sec:t6}
+
+\subsection{3-noders trekant (T3) som utgangspunkt}
+
+Startkoden inneholder et 3-noders trekantelement med lineære formfunksjoner. Formfunksjonene er arealkoordinatene $\zeta_1$, $\zeta_2$ og $\zeta_3$, og de deriverte med hensyn på $x$ og $y$ er konstante over elementet:
+\begin{equation}
+\frac{\partial \zeta_i}{\partial x} = \frac{y_j - y_k}{2A}, \qquad
+\frac{\partial \zeta_i}{\partial y} = \frac{x_k - x_j}{2A},
+\label{eq:zeta_partials}
+\end{equation}
+der $(i,j,k)$ er en syklisk permutasjon av $(1,2,3)$ og $A$ er elementets areal. Tøyningene blir dermed konstante i hvert element (CST), og stivhetsmatrisen er $\mathbf k = \mathbf B^T\mathbf D\mathbf B\,tA$. I \texttt{Cantilever\_\allowbreak FEM\_\allowbreak main.py} rettet vi summeringen av reaksjonskreftene, som gikk over et tomt intervall og alltid ga null.
+
+Siden tøyningen er konstant, kan T3 ikke beskrive at bøyespenningen varierer over høyden innenfor ett element. Med 15×9 noder (224 elementer) blir tuppforskyvningen $v = 0{,}0618$~m, bare 84~\% av referanseverdien 0,0734~m. Skjærspenningen får et sjakkbrettmønster med verdier fra $-4{,}0\cdot10^7$ til $8{,}1\cdot10^7$~Pa (figur~\ref{fig:t3_tau_xy}), mens bjelketeorien gir en jevn parabel med maksimum $2{,}25\cdot10^7$~Pa.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{t3_tau_xy.png}
+  \caption{Skjærspenning $\tau_{xy}$ for utkrageren med T3-elementer, 15×9 noder (forskyvning forstørret 15 ganger).}
+  \label{fig:t3_tau_xy}
+\end{figure}
+
+\subsection{Formulering av T6}
+
+T6 har tre hjørnenoder og tre midtnoder. Node 4 ligger midt mellom node 1 og 2, node 5 mellom 2 og 3, og node 6 mellom 3 og 1. Formfunksjonene er kvadratiske i arealkoordinatene:
+\begin{equation}
+N_i = \zeta_i(2\zeta_i - 1), \quad i = 1,2,3, \qquad
+N_4 = 4\zeta_1\zeta_2, \quad N_5 = 4\zeta_2\zeta_3, \quad N_6 = 4\zeta_3\zeta_1
+\label{eq:t6_N}
+\end{equation}
+
+Elementet antas å ha rette kanter med midtnodene midt på kantene, slik at sammenhengen mellom $(x,y)$ og arealkoordinatene er den samme som for T3. De deriverte av formfunksjonene finnes med kjerneregelen,
+\begin{equation}
+\frac{\partial N_a}{\partial x} = \sum_{i=1}^{3} \frac{\partial N_a}{\partial \zeta_i}\frac{\partial \zeta_i}{\partial x}, \qquad
+\frac{\partial N_a}{\partial y} = \sum_{i=1}^{3} \frac{\partial N_a}{\partial \zeta_i}\frac{\partial \zeta_i}{\partial y},
+\end{equation}
+med $\partial\zeta_i/\partial x$ og $\partial\zeta_i/\partial y$ fra likning~\eqref{eq:zeta_partials}. For eksempel blir $N_{1,x} = (4\zeta_1 - 1)\,\zeta_{1,x}$ og $N_{4,x} = 4(\zeta_2\,\zeta_{1,x} + \zeta_1\,\zeta_{2,x})$. $\mathbf B$ (3×12) settes opp på samme måte som i likning~\eqref{eq:q4_B}, med frihetsgradene ordnet som $[u_1\ v_1\ \dots\ u_6\ v_6]$.
+
+$\mathbf B$ er lineær over elementet, slik at $\mathbf B^T\mathbf D\mathbf B$ er kvadratisk. Stivhetsmatrisen integreres derfor eksakt med tre integrasjonspunkter midt på kantene, hver med vekt $\tfrac13$:
+\begin{equation}
+\mathbf k = tA \sum_{g=1}^{3} \tfrac13\, \mathbf B^T(\boldsymbol\zeta_g)\,\mathbf D\,\mathbf B(\boldsymbol\zeta_g),
+\qquad \boldsymbol\zeta_g \in \{(\tfrac12,\tfrac12,0),\ (0,\tfrac12,\tfrac12),\ (\tfrac12,0,\tfrac12)\}
+\end{equation}
+Den konsistente lastvektoren for jevnt fordelt volumlast integreres med de samme punktene, som også er eksakt for de kvadratiske formfunksjonene. Resultatet er at hjørnenodene får null last og hver midtnode får $\tfrac13 qtA$. Hjørnespenningene beregnes som $\boldsymbol\sigma = \mathbf D\mathbf B\mathbf v$ med $\mathbf B$ evaluert i hjørnene, $\boldsymbol\zeta = (1,0,0)$, $(0,1,0)$ og $(0,0,1)$.
+
+\subsection{Kontroll av elementet}
+
+Elementet er testet med \texttt{Test\_6node\_triangle.py} på en rettvinklet trekant med kateter lik 1.
+
+\begin{itemize}
+  \item \textbf{Stivlegemebevegelser:} Translasjon i $x$ og $y$ og rotasjon gir $\mathbf B\mathbf r = \mathbf 0$ i alle tre integrasjonspunktene og $\mathbf k\mathbf r \approx \mathbf 0$, med restledd av størrelsesorden $10^{-16}$ relativt til leddene i $\mathbf k$.
+  \item \textbf{Konstant tøyning:} Forskyvningsfeltene $u = x$, $v = y$, $u = y$ og $v = x$ gir nøyaktig $\varepsilon_x = 1$, $\varepsilon_y = 1$ og $\gamma_{xy} = 1$ i alle integrasjonspunktene.
+  \item \textbf{Konsistent last:} Summen av nodekreftene er lik $q\cdot t\cdot A$ i begge retninger, og hjørnenodene får null last.
+\end{itemize}
+
+\subsection{Resultater for utkrageren}
+
+Med 15×9 noder får T6-nettet 56 elementer, med like mange frihetsgrader som T3-nettet. Tuppforskyvningen blir $v = 0{,}0730$~m, som er 99,6~\% av referanseverdien. Summen av reaksjonskreftene er $-3{,}000\cdot10^6$~N. T6 gir altså nesten riktig forskyvning med de samme frihetsgradene som gir 84~\% med T3.
+
+Figurene viser bare hjørnenodene, fordi resultatfilen skriver T6-elementene som 3-noders trekanter. Fargene interpoleres derfor lineært mellom hjørnene, og elementene ser grovere ut enn de er.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{t6_sigma_x.png}
+  \caption{Bøyespenning $\sigma_x$ for utkrageren med T6-elementer, 15×9 noder (forskyvning forstørret 15 ganger).}
+  \label{fig:t6_sigma_x}
+\end{figure}
+
+Bøyespenningen i figur~\ref{fig:t6_sigma_x} varierer lineært over høyden og avtar mot fri ende. Største verdi er $4{,}7\cdot10^8$~Pa i innspenningshjørnet, som er et singulært punkt (se avsnitt~\ref{sec:konvergens}).
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{t6_tau_xy.png}
+  \caption{Skjærspenning $\tau_{xy}$ for utkrageren med T6-elementer, 15×9 noder.}
+  \label{fig:t6_tau_xy}
+\end{figure}
+
+Skjærspenningen i figur~\ref{fig:t6_tau_xy} er jevn langs bjelken og størst i nøytralaksen, slik bjelketeorien forutsier. Ved $x = 4{,}29$~m gir T6 $\tau_{xy} = 2{,}33\cdot10^7$~Pa i nøytralaksen og $1{,}78\cdot10^7$~Pa ved $y = 0{,}5$~m, mot $2{,}25\cdot10^7$ og $1{,}69\cdot10^7$~Pa fra parabelen. Sammenlignet med sjakkbrettmønsteret for T3 i figur~\ref{fig:t3_tau_xy} er dette en klar forbedring. Grunnen er at T6 har fullstendige kvadratiske formfunksjoner og dermed lineært varierende tøyning, slik at elementet kan beskrive ren bøyning.

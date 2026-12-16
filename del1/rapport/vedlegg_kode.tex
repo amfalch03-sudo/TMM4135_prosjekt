@@ -1,0 +1,64 @@
+% !TEX root = main.tex
+\clearpage
+\appendix
+\section{Kildekode}
+\label{app:kode}
+
+{\sloppy Vedlegget viser Python-koden for elementene og testene, slik den ligger i \texttt{del1\_kilder/\allowbreak Project\_\allowbreak start\_\allowbreak with\_\allowbreak TODO/}. Koden er basert på startkoden fra Canvas, der TODO-delene er fylt ut. Resten av programmet (\texttt{fem\_models.py}, \texttt{fem\_utilities.py} og \texttt{Cantilever\_FEM\_main.py}) er brukt slik det ble utlevert, bortsett fra summeringen av reaksjonskrefter som er rettet i \texttt{Cantilever\_FEM\_main.py}.\par}
+
+\definecolor{kodebakgrunn}{RGB}{247,247,245}
+\definecolor{kodekommentar}{RGB}{90,120,90}
+\definecolor{kodenokkelord}{RGB}{30,80,160}
+\definecolor{kodestreng}{RGB}{160,70,30}
+\definecolor{kodenummer}{RGB}{140,140,140}
+
+\lstset{
+  language=Python,
+  basicstyle=\ttfamily\scriptsize,
+  keywordstyle=\color{kodenokkelord}\bfseries,
+  commentstyle=\color{kodekommentar}\itshape,
+  stringstyle=\color{kodestreng},
+  numbers=left,
+  numberstyle=\tiny\color{kodenummer},
+  numbersep=6pt,
+  backgroundcolor=\color{kodebakgrunn},
+  frame=single,
+  rulecolor=\color{kodenummer!50},
+  framesep=3pt,
+  xleftmargin=1.5em,
+  breaklines=true,
+  breakatwhitespace=false,
+  postbreak=\mbox{\textcolor{kodenummer}{$\hookrightarrow$}\space},
+  columns=fullflexible,
+  keepspaces=true,
+  showstringspaces=false,
+  tabsize=4,
+  upquote=true,
+  extendedchars=true,
+  inputencoding=utf8,
+  literate=
+    {å}{{\aa}}1 {æ}{{\ae}}1 {ø}{{\o}}1
+    {Å}{{\AA}}1 {Æ}{{\AE}}1 {Ø}{{\O}}1
+    {é}{{\'e}}1
+    {σ}{{$\sigma$}}1 {τ}{{$\tau$}}1 {ν}{{$\nu$}}1
+    {×}{{$\times$}}1 {–}{{--}}1 {·}{{$\cdot$}}1
+}
+
+% #1: filnavn til overskrift (med \_), #2: filnavn på disk, #3: beskrivelse
+\newcommand{\kodefil}[3]{%
+  \subsection{\texttt{#1}}
+  #3
+  \lstinputlisting{../del1_kilder/Project_start_with_TODO/#2}
+}
+
+\kodefil{triangles\_with\_TODO.py}{triangles_with_TODO.py}{Trekantelementene T3 og T6: arealkoordinater, formfunksjoner, $\mathbf B$-matrise, stivhetsmatrise, konsistent last og hjørnespenninger (avsnitt~\ref{sec:t6}).}
+
+\kodefil{quads\_with\_TODO.py}{quads_with_TODO.py}{Firkantelementene Q4 og Q9: Gauss-punkter, formfunksjoner og deres deriverte, $\mathbf B$-matrise, stivhetsmatrise, konsistent last og hjørnespenninger (avsnitt~\ref{sec:q4} og~\ref{sec:q9}).}
+
+\kodefil{Test\_6node\_triangle.py}{Test_6node_triangle.py}{Test av T6: stivlegemebevegelser og konstant tøyning.}
+
+\kodefil{Test\_4node\_quad.py}{Test_4node_quad.py}{Test av Q4 etter malen fra Canvas.}
+
+\kodefil{Test\_9node\_quad.py}{Test_9node_quad.py}{Test av Q9, bygget på malen for Q4.}
+
+\kodefil{Konvergensstudie.py}{Konvergensstudie.py}{Konvergensstudien i avsnitt~\ref{sec:konvergens}, som lager tabellene og figur~\ref{fig:konvergens}.}

@@ -9,3 +9,12 @@ __pycache__/
 *.fdb_latexmk
 *.synctex.gz
 *.toc
+
+# biblatex/biber
+*.bbl
+*.bcf
+*.blg
+*.run.xml
+
+# Kompilert rapport (bygges fra main.tex)
+del1/rapport/main.pdf

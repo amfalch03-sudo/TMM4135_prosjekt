@@ -1,0 +1,131 @@
+% !TEX root = main.tex
+\section{Konvergensstudie}
+\label{sec:konvergens}
+
+\subsection{Oppsett}
+
+Elementene sammenlignes ved h-forfining: utkrageren regnes med stadig mindre elementer, mens polynomgraden i hver elementtype holdes fast. Nettene har 9×5, 17×9, 33×17 og 65×33 noder, slik at elementstørrelsen halveres for hvert steg. Alle elementtypene får dermed like mange frihetsgrader (ndof) på samme nett, og kan sammenlignes direkte (tabell~\ref{tab:konv_nett}). Antall noder er valgt slik at punktene vi måler i, er hjørnenoder for alle fire elementtypene. Lasten er den samme som tidligere, $P = 3\cdot10^6$~N fordelt likt på nodene i fri ende, og venstre ende er fast innspent.
+
+Vi sammenligner fire størrelser:
+\begin{itemize}
+  \item tuppforskyvningen $v$ i midtnoden på fri ende,
+  \item bøyespenningen $\sigma_x$ i underkant midt på bjelken, $(x,y) = (L/2, 0)$,
+  \item skjærspenningen $\tau_{xy}$ i nøytralaksen midt på bjelken, $(x,y) = (L/2, H/2)$,
+  \item bøyespenningen $\sigma_x$ i innspenningshjørnet, $(x,y) = (0,0)$.
+\end{itemize}
+Spenningen i en node er gjennomsnittet av hjørnespenningene fra alle elementene som deler noden. Midt på bjelken ligger målepunktene 2,5 bjelkehøyder fra begge endene, så etter Saint-Venants prinsipp bør bjelketeorien gjelde der: $\sigma_x = M c/I = 2{,}25\cdot10^8$~Pa og $\tau_{\max} = 1{,}5\,P/A = 2{,}25\cdot10^7$~Pa. For tuppforskyvningen bruker vi Q9 på det fineste nettet som referanse, $v_{\text{ref}} = 0{,}07335$~m. Euler--Bernoulli gir 0,07143~m og Timoshenko med $k = 5/6$ gir 0,07366~m, men ingen av dem tar hensyn til at innspenningen hindrer tverrkontraksjon. Studien er kjørt med \texttt{Konvergensstudie.py}.
+
+\subsection{Resultater}
+
+\begin{table}[H]
+  \centering
+  \caption{Nettene i konvergensstudien med antall elementer for hver elementtype.}
+  \label{tab:konv_nett}
+  \begin{tabular}{lrrrrr}
+    \toprule
+    Noder & ndof & T3 & Q4 & T6 & Q9 \\
+    \midrule
+    9$\times$5 & 90 & 64 & 32 & 16 & 8 \\
+    17$\times$9 & 306 & 256 & 128 & 64 & 32 \\
+    33$\times$17 & 1122 & 1024 & 512 & 256 & 128 \\
+    65$\times$33 & 4290 & 4096 & 2048 & 1024 & 512 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \caption{Tuppforskyvning $v$ [m] i $(x,y) = (L, H/2)$. Avvik relativt til Q9 på fineste nett.}
+  \label{tab:konv_v}
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{lrrrrrrrrr}
+    \toprule
+    & & \multicolumn{2}{c}{T3} & \multicolumn{2}{c}{Q4} & \multicolumn{2}{c}{T6} & \multicolumn{2}{c}{Q9} \\
+    \cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}\cmidrule(lr){9-10}
+    Noder & ndof & Verdi & Avvik [\%] & Verdi & Avvik [\%] & Verdi & Avvik [\%] & Verdi & Avvik [\%] \\
+    \midrule
+    9$\times$5 & 90 & 0{,}04614 & 37{,}1 & 0{,}06301 & 14{,}1 & 0{,}07238 & 1{,}3 & 0{,}07282 & 0{,}71 \\
+    17$\times$9 & 306 & 0{,}06370 & 13{,}1 & 0{,}07038 & 4{,}0 & 0{,}07308 & 0{,}36 & 0{,}07320 & 0{,}20 \\
+    33$\times$17 & 1122 & 0{,}07061 & 3{,}7 & 0{,}07256 & 1{,}1 & 0{,}07327 & 0{,}10 & 0{,}07331 & 0{,}05 \\
+    65$\times$33 & 4290 & 0{,}07263 & 0{,}98 & 0{,}07315 & 0{,}27 & 0{,}07333 & 0{,}02 & 0{,}07335 & ref. \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \caption{Bøyespenning $\sigma_x$ [$10^8$~Pa] i $(x,y) = (L/2, 0)$. Avvik relativt til bjelketeori, $2{,}25\cdot10^8$~Pa.}
+  \label{tab:konv_sx}
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{lrrrrrrrrr}
+    \toprule
+    & & \multicolumn{2}{c}{T3} & \multicolumn{2}{c}{Q4} & \multicolumn{2}{c}{T6} & \multicolumn{2}{c}{Q9} \\
+    \cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}\cmidrule(lr){9-10}
+    Noder & ndof & Verdi & Avvik [\%] & Verdi & Avvik [\%] & Verdi & Avvik [\%] & Verdi & Avvik [\%] \\
+    \midrule
+    9$\times$5 & 90 & 1{,}1639 & 48{,}3 & 1{,}9938 & 11{,}4 & 2{,}1404 & 4{,}9 & 2{,}2531 & 0{,}14 \\
+    17$\times$9 & 306 & 1{,}7773 & 21{,}0 & 2{,}1921 & 2{,}6 & 2{,}2223 & 1{,}2 & 2{,}2501 & $<$0{,}01 \\
+    33$\times$17 & 1122 & 2{,}0660 & 8{,}2 & 2{,}2420 & 0{,}36 & 2{,}2431 & 0{,}31 & 2{,}2500 & $<$0{,}01 \\
+    65$\times$33 & 4290 & 2{,}1754 & 3{,}3 & 2{,}2515 & 0{,}06 & 2{,}2483 & 0{,}08 & 2{,}2500 & $<$0{,}01 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \caption{Skjærspenning $\tau_{xy}$ [$10^7$~Pa] i $(x,y) = (L/2, H/2)$. Avvik relativt til bjelketeori, $2{,}25\cdot10^7$~Pa.}
+  \label{tab:konv_tau}
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{lrrrrrrrrr}
+    \toprule
+    & & \multicolumn{2}{c}{T3} & \multicolumn{2}{c}{Q4} & \multicolumn{2}{c}{T6} & \multicolumn{2}{c}{Q9} \\
+    \cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}\cmidrule(lr){9-10}
+    Noder & ndof & Verdi & Avvik [\%] & Verdi & Avvik [\%] & Verdi & Avvik [\%] & Verdi & Avvik [\%] \\
+    \midrule
+    9$\times$5 & 90 & 1{,}719 & 23{,}6 & 1{,}428 & 36{,}5 & 2{,}607 & 15{,}9 & 3{,}563 & 58{,}3 \\
+    17$\times$9 & 306 & 2{,}066 & 8{,}2 & 2{,}022 & 10{,}1 & 2{,}336 & 3{,}8 & 2{,}559 & 13{,}7 \\
+    33$\times$17 & 1122 & 2{,}199 & 2{,}3 & 2{,}191 & 2{,}6 & 2{,}273 & 1{,}0 & 2{,}327 & 3{,}4 \\
+    65$\times$33 & 4290 & 2{,}237 & 0{,}58 & 2{,}235 & 0{,}66 & 2{,}256 & 0{,}26 & 2{,}269 & 0{,}86 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \caption{Bøyespenning $\sigma_x$ [$10^8$~Pa] i innspenningshjørnet $(x,y) = (0, 0)$. Bjelketeori gir $4{,}5\cdot10^8$~Pa.}
+  \label{tab:konv_inn}
+  \begin{tabular}{lrrrrr}
+    \toprule
+    Noder & ndof & T3 & Q4 & T6 & Q9 \\
+    \midrule
+    9$\times$5 & 90 & 2{,}03 & 3{,}94 & 4{,}29 & 4{,}78 \\
+    17$\times$9 & 306 & 3{,}42 & 4{,}64 & 4{,}58 & 5{,}05 \\
+    33$\times$17 & 1122 & 4{,}26 & 5{,}09 & 4{,}88 & 5{,}47 \\
+    65$\times$33 & 4290 & 4{,}85 & 5{,}62 & 5{,}35 & 6{,}15 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{konvergens.png}
+  \caption{Relativt avvik fra referanseverdien mot antall frihetsgrader for tuppforskyvning, bøyespenning og skjærspenning. Begge aksene er logaritmiske.}
+  \label{fig:konvergens}
+\end{figure}
+
+\subsection{Diskusjon}
+
+\paragraph{Forskyvning.} Tabell~\ref{tab:konv_v} og figur~\ref{fig:konvergens} viser at elementene med kvadratiske formfunksjoner er langt bedre enn de lineære for samme antall frihetsgrader. Med 306 frihetsgrader har T3 13~\% avvik og Q4 4,0~\%, mens T6 har 0,36~\% og Q9 0,20~\%. T3 trenger rundt 4000 frihetsgrader for å komme ned på 1~\%, mens T6 og Q9 er under 1,5~\% allerede med 90. De lineære elementene er for stive i bøyning: T3 fordi tøyningen er konstant i hvert element, og Q4 på grunn av parasittisk skjær (avsnitt~\ref{sec:q4}).
+
+Når elementstørrelsen $h$ halveres, blir avviket omtrent fire ganger mindre for alle elementtypene. Det tilsvarer konvergens av orden $h^2$. For T3 og Q4 er det som forventet for lineære elementer. For T6 og Q9 ville vi for en glatt løsning ventet raskere konvergens. Den observerte ordenen er trolig begrenset av singularitetene i innspenningshjørnene, og av at referanseverdien selv er en FE-løsning.
+
+\paragraph{Bøyespenning.} For $\sigma_x$ midt på bjelken (tabell~\ref{tab:konv_sx}) skiller Q9 seg ut. Avviket er 0,14~\% på det groveste nettet og forsvinner i praksis ved forfining, fordi Q9 kan gjengi en bøyespenning som varierer lineært både langs og over bjelken (avsnitt~\ref{sec:q9}). T6 og Q4 konvergerer med omtrent orden $h^2$. T3 konvergerer saktest, med orden omtrent $h^{1{,}3}$, og har fortsatt 3,3~\% avvik på det fineste nettet. Med konstant spenning i hvert element må T3-verdien i underkant midles fra elementer som ligger innenfor kanten, og den blir systematisk for lav.
+
+\paragraph{Skjærspenning.} For $\tau_{xy}$ i nøytralaksen (tabell~\ref{tab:konv_tau}) konvergerer alle elementtypene med orden omtrent $h^2$. Her er T6 best og Q9 dårligst, med 58~\% avvik på det groveste nettet. Det skyldes at hjørnespenningene er ekstrapolert fra Gauss-punktene, der spenningene er mest nøyaktige. For Q9 med grove elementer gir det et stort avvik, men inne i elementet er skjærspenningen langt bedre (avsnitt~\ref{sec:q9}). Spenninger bør derfor helst leses av i eller nær Gauss-punktene.
+
+\paragraph{Singulært innspenningshjørne.} Tabell~\ref{tab:konv_inn} viser at $\sigma_x$ i innspenningshjørnet øker for hver forfining for alle elementtypene, og at verdiene på det fineste nettet ligger godt over $4{,}5\cdot10^8$~Pa fra bjelketeorien. Fordi både $u$ og $v$ er fastholdt langs hele venstre kant, er spenningen i hjørnet teoretisk uendelig. Verdien konvergerer derfor ikke, og FE-spenninger i slike punkter kan ikke brukes til dimensjonering.
+
+\paragraph{Oppsummering.} For denne utkrageren gir elementene med kvadratiske formfunksjoner klart best resultat per frihetsgrad. Q9 er best for forskyvning og bøyespenning, og T6 gir de jevneste og mest nøyaktige skjærspenningene i hjørnenodene. T3 bør unngås når bøyning dominerer, med mindre nettet er svært fint.
