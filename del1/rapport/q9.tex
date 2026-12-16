@@ -1,0 +1,62 @@
+% !TEX root = main.tex
+\section{9-noders firkantelement (Q9)}
+\label{sec:q9}
+
+\subsection{Formulering}
+
+Q9 er et isoparametrisk Lagrange-element med fire hjørnenoder, fire midtnoder og én senternode. Hjørnene nummereres som for Q4. Node 1 ligger i $(\xi,\eta) = (1,1)$, node 2 i $(-1,1)$, node 3 i $(-1,-1)$ og node 4 i $(1,-1)$. Midtnodene ligger midt på kantene: node 5 i $(0,1)$ mellom node 1 og 2, node 6 i $(-1,0)$, node 7 i $(0,-1)$ og node 8 i $(1,0)$. Node 9 ligger i senter, $(0,0)$.
+
+Formfunksjonene er produkter av kvadratiske Lagrange-polynomer i hver retning. Med
+\begin{equation}
+\ell_{-1}(s) = \tfrac12 s(s-1), \qquad \ell_0(s) = 1 - s^2, \qquad \ell_{1}(s) = \tfrac12 s(s+1)
+\end{equation}
+blir $N_a(\xi,\eta) = \ell_{\xi_a}(\xi)\,\ell_{\eta_a}(\eta)$, der $(\xi_a,\eta_a)$ er koordinatene til node $a$. Skrevet ut gir det
+\begin{equation}
+\begin{aligned}
+N_1 &= \tfrac14\xi\eta(1+\xi)(1+\eta), &
+N_2 &= -\tfrac14\xi\eta(1-\xi)(1+\eta), &
+N_3 &= \tfrac14\xi\eta(1-\xi)(1-\eta), \\
+N_4 &= -\tfrac14\xi\eta(1+\xi)(1-\eta), &
+N_5 &= \tfrac12(1-\xi^2)\,\eta(1+\eta), &
+N_6 &= -\tfrac12\xi(1-\xi)(1-\eta^2), \\
+N_7 &= -\tfrac12(1-\xi^2)\,\eta(1-\eta), &
+N_8 &= \tfrac12\xi(1+\xi)(1-\eta^2), &
+N_9 &= (1-\xi^2)(1-\eta^2).
+\end{aligned}
+\label{eq:q9_N}
+\end{equation}
+Hver $N_a$ er 1 i sin egen node og 0 i de åtte andre, og summen av alle er 1 i hele elementet. Begge deler er kontrollert numerisk.
+
+Resten av formuleringen er som for Q4 i avsnitt~\ref{sec:q4}. Jacobi-matrisen er $\mathbf J = \mathbf G\mathbf H$, der $\mathbf G$ nå er 2×9 og $\mathbf H$ er 9×2. De deriverte med hensyn på $x$ og $y$ er $\mathbf J^{-1}\mathbf G$, og $\mathbf B$ blir 3×18. Stivhetsmatrisen og den konsistente lastvektoren fra likning~\eqref{eq:q4_k} integreres med 3×3 Gauss-punkter. For et rektangulært element er integranden i $\mathbf k$ et polynom av grad 4 i hver retning, så tre punkter i hver retning gir eksakt integrasjon. Hjørnespenningene beregnes som $\boldsymbol\sigma = \mathbf D\mathbf B\mathbf v$ med $\mathbf B$ evaluert i $(\pm1,\pm1)$.
+
+\subsection{Kontroll av elementet}
+
+Testfilen \texttt{Test\_9node\_quad.py} følger malen fra \texttt{Test\_4node\_quad.py}. Elementet er skjevt og har litt buede kanter, slik at Jacobi-matrisen varierer over elementet.
+
+\begin{itemize}
+  \item \textbf{Stivlegemebevegelser:} Translasjon i $x$ og $y$ og rotasjon gir $\mathbf B\mathbf r = \mathbf 0$ i alle de ni Gauss-punktene og $\mathbf k\mathbf r \approx \mathbf 0$. Det største leddet i $\mathbf k\mathbf r$ er av størrelsesorden $10^{-16}$ relativt til leddene i $\mathbf k$.
+  \item \textbf{Konstant tøyning:} Forskyvningsfeltene $u = x$, $v = y$, $u = y$ og $v = x$ gir nøyaktig $\varepsilon_x = 1$, $\varepsilon_y = 1$ og $\gamma_{xy} = 1$ i alle Gauss-punktene.
+  \item \textbf{Konsistent last:} Summen av nodekreftene er lik $q\cdot t\cdot A$ i begge retninger, der arealet $A$ er integrert med de samme Gauss-punktene.
+\end{itemize}
+
+\subsection{Resultater for utkrageren}
+
+Med 15×9 noder får Q9-nettet 7×4 = 28 elementer, med samme antall frihetsgrader som Q4-nettet. Tuppforskyvningen blir $v = 0{,}0732$~m, som er 99,7~\% av referanseverdien, og summen av reaksjonskreftene er $-3{,}000\cdot10^6$~N. Som for T6 viser figurene bare hjørnenodene, fordi resultatfilen skriver Q9-elementene som 4-noders firkanter.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{q9_sigma_x.png}
+  \caption{Bøyespenning $\sigma_x$ for utkrageren med Q9-elementer, 15×9 noder (forskyvning forstørret 15 ganger).}
+  \label{fig:q9_sigma_x}
+\end{figure}
+
+Bøyespenningen i figur~\ref{fig:q9_sigma_x} varierer lineært over høyden og avtar lineært mot fri ende. Q9 gjengir $\sigma_x$ midt på bjelken nesten eksakt allerede på det groveste nettet i konvergensstudien (avsnitt~\ref{sec:konvergens}). Det kan forklares med at Q9 inneholder leddet $\xi^2\eta$. Da kan forskyvningen $u \propto x^2 y$ beskrives, og den gir en tøyning $\varepsilon_x \propto xy$ som varierer lineært både langs og over bjelken, slik bøyespenningen gjør i en utkrager.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{q9_tau_xy.png}
+  \caption{Skjærspenning $\tau_{xy}$ for utkrageren med Q9-elementer, 15×9 noder.}
+  \label{fig:q9_tau_xy}
+\end{figure}
+
+Skjærspenningen i figur~\ref{fig:q9_tau_xy} har riktig form, størst i nøytralaksen og nær null i over- og underkant. Hjørneverdiene er likevel mindre nøyaktige enn for T6. Ved $x = 4{,}29$~m gir Q9 $\tau_{xy} = 2{,}63\cdot10^7$~Pa i nøytralaksen, 17~\% over $2{,}25\cdot10^7$~Pa fra bjelketeorien. I Gauss-punktene nær nøytralaksen midt på bjelken gir det samme nettet $2{,}13$--$2{,}39\cdot10^7$~Pa, mot $2{,}24\cdot10^7$~Pa fra parabelen, altså innenfor 7~\%. Spenningene er mest nøyaktige i Gauss-punktene og blir dårligere når de ekstrapoleres ut til hjørnene. Med grove elementer gir det et merkbart avvik, men avviket avtar raskt ved forfining.
