@@ -3,10 +3,12 @@ Medbringerplata sitter i siste trinn av et tretrinns planetgir. Giret girer ned 
 
 Plata er maskinert ut av stangemne i Ovako 280, med overflate tilsvarende findreid. Materialdata:
 \begin{table}[H]
-    \centering
-    \begin{tabular}{c|c|c|c|c}
-         & E [GPa] & $\nu$ & $f_y$ [MPa] & $f_u$ [MPa]\\
-         & 210 & 0,3 & 450 & 550--750 \\
+    \centering    \begin{tabular}{|c|c|c|c|}
+    \hline
+    $E$ [GPa] & $\nu$ & $f_y$ [MPa] & $f_u$ [MPa] \\
+    \hline
+    210 & 0,3 & 450 & 550--750 \\
+    \hline
     \end{tabular}
     \caption{Materialdata for medbringerplata}
     \label{tab:placeholder}
@@ -25,7 +27,7 @@ Her er $R_R = 31{,}5$~mm og $l = 33{,}5$~mm, målt i FE-modellen.
 \subsection{Oppgave 2a -- Problemstilling og feilmodi}
 Medbringerplata er det eneste leddet som fører momentet fra planethjulene ut av giret. Svikter plata, stopper kraftoverføringen helt. Plata må derfor tåle $M_0 = 500$~Nm uten varig deformasjon. Den må heller ikke deformeres så mye at planethjulsakslingene kommer ut av linje.
 
-Waløens liste over feilmodi brukes som utgangspunkt (\cite{waloen}):
+Waløens liste over feilmodi brukes som utgangspunkt \cite{waloen}:
 
 \begin{description}
     \item[Flyting -- aktuell.] Den viktigste feilmoden ved statisk last. Spenningen i ribbene estimeres analytisk i oppgave 2b og kontrolleres med FE i oppgave 2c mot $f_y = 450$~MPa. Spenningskonsentrasjoner i skarpe innvendige hjørner vurderes særskilt.
@@ -133,7 +135,7 @@ Største Mises-spenning i versjon~a konvergerer ikke. Årsaken er forklart i avs
 \centering
 \begin{tabular}{|c|c|c|c|c|}
 \hline
-Seed [mm] & Antall elementer & Maks Mises [MPa] & Mises i ribba [MPa] & Maks $U$ [mm] \\
+Seed [mm] & Antall elementer & Maks Mises [MPa] & Mises, ende av path [MPa] & Maks $U$ [mm] \\
 \hline
 4   & 9\,070   & 347,5 & 108,2 & 0,175 \\
 3   & 21\,180  & 349,8 & 108,6 & 0,176 \\
@@ -149,7 +151,7 @@ Seed [mm] & Antall elementer & Maks Mises [MPa] & Mises i ribba [MPa] & Maks $U$
 \centering
 \begin{tabular}{|c|c|c|c|c|}
 \hline
-Seed [mm] & Antall elementer & Maks Mises [MPa] & Mises i ribba [MPa] & Maks $U$ [mm] \\
+Seed [mm] & Antall elementer & Maks Mises [MPa] & Mises, ende av path [MPa] & Maks $U$ [mm] \\
 \hline
 2   & 62\,144   & 210,6 & 103,0 & 0,109 \\
 1,5 & 134\,322  & 208,0 & 102,8 & 0,109 \\
