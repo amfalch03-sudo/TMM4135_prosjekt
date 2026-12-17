@@ -1,4 +1,16 @@
 % !TEX root = main.tex
+
+\section*{Innledning -- Del 1}
+\addcontentsline{toc}{section}{Innledning -- Del 1}
+
+I elementmetoden deles en konstruksjon opp i mange små elementer som kobles sammen i noder. Forskyvningene beregnes i nodene, og inne i hvert element interpoleres de med formfunksjoner. Hvor god løsningen blir, avhenger av hvilke formfunksjoner elementet har og hvor fint nettet er.
+
+I denne delen er fire skiveelementer for plan spenning implementert i Python: 3- og 6-noders trekantelement (T3 og T6) og 4- og 9-noders firkantelement (Q4 og Q9). Utgangspunktet er den utdelte startkoden, der formfunksjoner, tøyning--forskyvningsmatrise, stivhetsmatrise, konsistent lastvektor og hjørnespenninger er fylt ut i TODO-delene. Hvert element er kontrollert for stivlegemebevegelse, konstant tøyning og konsistent last.
+
+Elementene er deretter brukt på en utkrager med lengde $L = 10$\,m, høyde $H = 2$\,m og tykkelse $t = 0{,}1$\,m, med $E = 210$\,GPa og $\nu = 0{,}3$. Venstre ende er fast innspent, og høyre ende er belastet med en vertikal kraft $P = 3$\,MN, fordelt likt på nodene. Med elementær bjelketeori gir dette en tuppforskyvning på $\delta = PL^3/(3EI) = 0{,}0714$\,m.
+
+Avsnitt~1--3 beskriver formuleringen og kontrollen av hvert element og viser resultatene for utkrageren. I avsnitt~4 sammenlignes elementene i en konvergensstudie, med tanke på hvor raskt forskyvninger og spenninger nærmer seg referanseverdiene når nettet forfines.
+
 \section{Trekantelementer (T3 og T6)}
 \label{sec:t6}
 
