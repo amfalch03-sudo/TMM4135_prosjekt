@@ -3,7 +3,7 @@
 
 \subsection{Formulering}
 
-Elementet er et isoparametrisk, bilineært firkantelement i plan spenning. Nodene nummereres som i Waløen, med node 1 i $(\xi,\eta) = (1,1)$, node 2 i $(-1,1)$, node 3 i $(-1,-1)$ og node 4 i $(1,-1)$. Formfunksjonene blir da
+Elementet er et isoparametrisk, bilineært firkantelement i plan spenning. Nodene nummereres som i Waløen \parencite{waloen}, med node 1 i $(\xi,\eta) = (1,1)$, node 2 i $(-1,1)$, node 3 i $(-1,-1)$ og node 4 i $(1,-1)$. Formfunksjonene blir da
 \begin{equation}
 N_1 = \tfrac14(1+\xi)(1+\eta),\quad
 N_2 = \tfrac14(1-\xi)(1+\eta),\quad
@@ -73,6 +73,6 @@ $\sigma_y$ i figur~\ref{fig:q4_sigma_y} er tilnærmet null langs bjelken, men bl
 
 Skjærspenningen i figur~\ref{fig:q4_tau_xy} viser tydelig svakheten til Q4. Etter bjelketeori skal $\tau_{xy}$ være parabolsk over høyden og konstant langs bjelken, med maksimalverdi $1{,}5\,P/A = 2{,}25\cdot10^7$~Pa. Q4 gir i stedet en skjærspenning som skifter fortegn innenfor hvert element, med verdier fra $-5{,}3\cdot10^7$ til $9{,}6\cdot10^7$~Pa.
 
-Dette skyldes at elementet ikke kan beskrive ren bøyning. Ved ren bøyning er det eksakte forskyvningsfeltet $u = cxy$ og $v = -\tfrac12 cx^2$. Q4 kan beskrive $u = cxy$, men ikke $x^2$-leddet i $v$, siden formfunksjonene bare er bilineære. Da blir $\gamma_{xy} = \partial u/\partial y + \partial v/\partial x = cx$ i stedet for null. Denne falske skjærtøyningen er null i elementets midtpunkt og øker lineært mot kantene. Det er stripene i figuren. Gauss-punktene ligger utenfor midtpunktet og fanger opp den falske tøyningen, slik at elementet får ekstra skjærstivhet og blir for stivt i bøyning (Waløen, fig.~32 og 35). Effekten blir større jo mer avlange elementene er i bjelkens lengderetning.
+Dette skyldes at elementet ikke kan beskrive ren bøyning. Ved ren bøyning er det eksakte forskyvningsfeltet $u = cxy$ og $v = -\tfrac12 cx^2$. Q4 kan beskrive $u = cxy$, men ikke $x^2$-leddet i $v$, siden formfunksjonene bare er bilineære. Da blir $\gamma_{xy} = \partial u/\partial y + \partial v/\partial x = cx$ i stedet for null. Denne falske skjærtøyningen er null i elementets midtpunkt og øker lineært mot kantene. Det er stripene i figuren. Gauss-punktene ligger utenfor midtpunktet og fanger opp den falske tøyningen, slik at elementet får ekstra skjærstivhet og blir for stivt i bøyning \parencite[fig.~32 og 35]{waloen}. Effekten blir større jo mer avlange elementene er i bjelkens lengderetning.
 
 Q4 konvergerer likevel raskere enn T3. Konvergensstudien viser at Q4 med 306 frihetsgrader har 4,0~\% feil i tuppforskyvningen, mot 13,1~\% for T3. Elementene med kvadratiske formfunksjoner (T6 og Q9) kan beskrive ren bøyning og er klart bedre for samme antall frihetsgrader.
