@@ -1,7 +1,7 @@
 \subsection{Oppgave 1c -- Løftekapasitet og vurdering mot håndberegning}\label{sec:1c}
 
 \subsubsection{Spenninger fra FE-analysen}
-Resultatene er hentet fra modellen med \SI{6}{mm} elementstørrelse, som ifølge konvergensstudien ligger om lag \SI{1}{\%} fra den konvergerte løsningen. Figur~\ref{fig:s_krok_mises} viser at de største spenningene ligger på innsiden av krokkroppen, nær snitt B--B. Det er også et område med forhøyet spenning på siden av øyehullet, men spenningen der er lavere enn i krokkroppen. Innsiden av krokkroppen er derfor det kritiske stedet.
+Resultatene er hentet fra modellen med \SI{6}{mm} elementstørrelse, som ifølge konvergensstudien ligger om lag \SI{1}{\%} fra den konvergerte løsningen. Figur~\ref{fig:s_krok_mises} viser at de største spenningene ligger på innsiden av krokkroppen, nær snitt B--B. Det er også et område med forhøyet spenning på siden av øyehullet. Maks Mises ligger likevel i krokkroppen, så innsiden av krokkroppen er det kritiske stedet.
 
 Mises-spenningen brukes til å vurdere flyt, siden den er flytkriteriet for et duktilt stål. For å sammenligne med håndberegningen i 1a brukes normalspenningen $\sigma_{22}$, som er den samme spenningskomponenten som Navier og Winkler--Bach gir. På den frie innerflaten er spenningstilstanden nesten enakset, og Mises og $\sigma_{22}$ blir derfor nesten like store der (145,6 mot 139,7\,MPa). Verdiene er lest av i noder på innsiden og utsiden av snitt B--B.
 
@@ -57,7 +57,7 @@ Med maks Mises $\sigma_{\max} = \SI{145.6}{MPa}$ gir dette:
   \end{tabular}
 \end{table}
 
-Innsiden av krokkroppen ved B--B er dimensjonerende. Bruddlasten fra en lineær analyse er konservativ. Når de ytterste fibrene på innsiden når flytegrensen, flyter de, men resten av tverrsnittet er fortsatt elastisk og tar over mer av lasten (plastisk omfordeling). Det trengs derfor en vesentlig høyere last før hele tverrsnittet har flytt og brudd inntreffer, men kroken vil da ha fått varige deformasjoner. En ikke-lineær analyse med plastisk materialmodell ville gitt et bedre anslag for bruddlasten.
+Innsiden av krokkroppen ved B--B er dimensjonerende. Øyet er kontrollert med en tidligere konvergensstudie av samme modell, der $\sigma_{22}$ ble lest av langs en path i øyet. Den konvergerte mot ca.~139~MPa, mot ca.~135~MPa på innsiden av B--B i samme kjøring. Øyet er altså omtrent like hardt belastet som B--B, og flytlasten regnet fra $\sigma_{22}$ i øyet blir $\SI{10}{kN}\cdot 800/139 \approx \SI{58}{kN}$. Kapasiteten på 55~kN fra maks Mises dekker derfor også øyet. Bruddlasten fra en lineær analyse er konservativ. Når de ytterste fibrene på innsiden når flytegrensen, flyter de, men resten av tverrsnittet er fortsatt elastisk og tar over mer av lasten (plastisk omfordeling). Det trengs derfor en vesentlig høyere last før hele tverrsnittet har flytt og brudd inntreffer, men kroken vil da ha fått varige deformasjoner. En ikke-lineær analyse med plastisk materialmodell ville gitt et bedre anslag for bruddlasten.
 
 \subsubsection{Vurdering mot håndberegningen}
 \begin{table}[!htb]
@@ -75,7 +75,7 @@ Innsiden av krokkroppen ved B--B er dimensjonerende. Bruddlasten fra en lineær 
   \end{tabular}
 \end{table}
 
-FE-kapasiteten i tabell~\ref{tab:s_sammenligning} er regnet fra $\sigma_{22}$ i B--B, slik at den kan sammenlignes direkte med håndberegningen.
+FE-kapasiteten i tabell~\ref{tab:s_sammenligning} er regnet fra $\sigma_{22}$ i B--B, slik at den kan sammenlignes direkte med håndberegningen. Kapasiteten som gjelder for kroken, er likevel 55~kN fra maks Mises (tabell~\ref{tab:s_fe_kapasitet}), siden Mises er flytkriteriet.
 
 Plassering og fortegn stemmer med 1a: innsiden av B--B har strekk, og utsiden har trykk. Det tyder på at lastene og randbetingelsene virker som tenkt, og at modellen gir en bøyning som retter ut kroken.
 
