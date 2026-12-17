@@ -83,7 +83,7 @@ Avviket mellom håndberegning og FE skyldes etter vår vurdering først og frems
 \begin{enumerate}
   \item \textbf{Krumning.} Kroken er sterkt krum, med $h/r_c \approx 1$. Fibrene på innsiden er kortere enn på utsiden, så samme rotasjon av snittet gir større tøyning på innsiden. Navier antar en rett bjelke og undervurderer derfor strekket på innsiden og overvurderer trykket på utsiden. Med Winkler--Bach krymper avviket på innsiden fra 77 til 28\,\%, og på utsiden treffer beregningen FE nesten eksakt. Dette er klart den viktigste årsaken.
   \item \textbf{Tverrsnittsform.} Tverrsnittet er idealisert som et trapes, mens det virkelige snittet er avrundet og smalere mot innsiden. Mindre materiale nær innerkanten gir høyere spenning der enn trapesmodellen forutsier. I tillegg er $b_2$ målt i skala og er usikker. Siden utsiden stemmer godt, mens innsiden avviker, er det trolig formen nær innerkanten som forklarer det meste av det gjenværende avviket.
-  \item \textbf{Lastinnføring.} I håndberegningen virker lasten som en punktlast på senterlinjen. I FE er den fordelt over en flate i bunnen av gapet, nær B--B. Lasten gir et lokalt kontakttrykk som kan øke spenningen på innsiden noe.
+  \item \textbf{Lastinnføring.} I håndberegningen virker lasten som en punktlast på senterlinjen. I FE er den fordelt over en flate i bunnen av gapet, ved snitt A--A. Kontakttrykket der ligger et stykke unna B--B og påvirker spenningen i B--B lite, så dette forholdet betyr minst for avviket.
 \end{enumerate}
 Diskretiseringsfeilen er liten. Konvergensstudien viser at 6\,mm-nettet ligger om lag \SI{1}{\%} fra den konvergerte løsningen, noe som er lite sammenlignet med avvikene over.
 
