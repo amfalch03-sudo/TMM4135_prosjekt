@@ -125,7 +125,7 @@ Hvert belastet hull får kraften $F_R \approx 2\,646$~N, jevnt fordelt over hull
 
 \subsubsection{Resultater og konvergens}
 
-Tabell~\ref{tab:konv_a} og \ref{tab:konv_b} viser konvergensstudien. Spenningen i ribba og den største
+Tabell~\ref{tab:konv_a} og \ref{tab:konv_b} viser konvergensstudien. Spenningen i ribba, lest av i enden av pathen i figur~\ref{fig:path}, og den største
 forskyvningen endrer seg mindre enn 0,5~\% fra 2 til 1,5~mm nett, og 2~mm nett er derfor brukt videre.
 Største Mises-spenning i versjon~a konvergerer ikke. Årsaken er forklart i avsnitt~\ref{sec:kjerv}.
 
@@ -195,8 +195,7 @@ til senterhullet. I begge versjonene er ribbene og overgangen mellom ribbe og in
 \end{figure}
 
 Spenningen i ribba er lest av langs en path midt på ribba (figur~\ref{fig:path}). Spenningen øker jevnt
-mot indre skive, slik bøyemomentet gjør i modell~A. Mises-spenningen er ca.~108~MPa i versjon~a og
-ca.~103~MPa i versjon~b i enden av pathen.
+mot indre skive, slik bøyemomentet gjør i modell~A. Midt på pathen er Mises-spenningen ca.~91~MPa i versjon~a og ca.~81~MPa i versjon~b. I enden av pathen, mot indre skive, er den ca.~108 og 103~MPa.
 
 \begin{figure}[h]
     \centering
@@ -229,10 +228,10 @@ Største Mises-spenning i versjon~a (ca.~355~MPa ved 2~mm nett) ligger i kanten 
 \end{figure}
 
 Utenom fastholdingen ligger de høyeste spenningene ved overgangen fra ribbene til indre skive, i hjørnet mot ribbas innside. Der er spenningen ca.~240~MPa i versjon~a og ca.~210~MPa i versjon~b.
-Bøyemomentet i ribbene er størst her, og hjørnet er skarpt. Spenningen ved roten er omtrent dobbelt så høy som midt på ribba (ca.~105--110~MPa). Det stemmer med modell~A, der bøyemomentet øker lineært mot innspenningen. At spenningen ved roten i tillegg ligger over modell~A (168~MPa), skyldes kjervvirkning i hjørnet. 
+Bøyemomentet i ribbene er størst her, og hjørnet er skarpt. Spenningen ved roten er drøyt dobbelt så høy som midt på ribba (ca.~81--91~MPa). Modell~A gir en dobling, fordi bøyemomentet øker lineært mot innspenningen. At spenningen ved roten i tillegg ligger 25--40~\% over modell~A (168~MPa), skyldes kjervvirkning i hjørnet. 
 
 \subsubsection{Forslag til geometriendring}\label{sec:geometri}
-Spenningen ved ribberoten kan reduseres ved å gjøre ribba bredere, slik at motstandsmomentet øker, eller ved å gjøre ytre skive stivere. Da nærmer ribba seg modell~B, og bøyemomentet ved roten kan i beste fall halveres. Vi testet også en avrunding på $R = 3$~mm der ribba møter indre skive i versjon~b, men den senket ikke spenningen ved roten. Toppen ligger litt bortenfor kanten som ble avrundet, og den er bare noe høyere enn den nominelle bøyespenningen i modell~A, så det er lite kjervvirkning å fjerne.
+Spenningen ved ribberoten kan reduseres ved å gjøre ribba bredere, slik at motstandsmomentet øker, eller ved å gjøre ytre skive stivere. Da nærmer ribba seg modell~B, og bøyemomentet ved roten kan i beste fall halveres. Vi testet også en avrunding på $R = 3$~mm der ribba møter indre skive i versjon~b, men den senket ikke spenningen ved roten. Toppen ligger litt bortenfor kanten som ble avrundet, i hjørnet der den avrundede sideflaten til ribba møter innerflaten. Kjervvirkningen kommer altså fra hjørnene i selve ribbetverrsnittet, og en avrunding mot skiva alene fjerner den ikke.
 
 \subsubsection{Iterasjoner}
 Under arbeidet ble modellen kjørt flere ganger. En tidlig versjon~a hadde for stort moment (ca.~800~Nm), som ble avdekket da reaksjonsmomentet ble kontrollert, og lasten ble rettet til 500~Nm. Versjon~b ble justert
@@ -250,17 +249,17 @@ slik at bare ytre skive er belastet. Til slutt ble nettet forfinet fra 4 til 1,5
  & Modell A & Modell B & FE versjon a & FE versjon b \\
 \hline
 
-Mises midt på ribba [MPa] & 84 & 33 & 108 & 103 \\
+Mises midt på ribba [MPa] & 84 & 33 & 91 & 81 \\
 Maks Mises ved ribberoten [MPa] & 168$^{*}$ & 84$^{*}$ & ca.~240 & ca.~210 \\
 \hline
 \end{tabular}
 \end{table}
 
-Tabell~\ref{tab:sammenligning_plate} sammenligner spenningene i ribbene fra håndberegningen og FE. Spenningen langs ribba øker mot indre skive (figur~\ref{fig:path}), slik modell A forutsetter. Ytre skive gir lite innspenning, og FE-resultatene ligner mest på modell A. Ved roten er FE-spenningen høyere enn i modell A på grunn av kjervvirkningen i hjørnet. Håndberegningen og FE peker ut det samme kritiske området og gir spenninger av samme størrelsesorden. Vi mener derfor at FE-modellen er satt opp riktig.
+Tabell~\ref{tab:sammenligning_plate} sammenligner spenningene i ribbene fra håndberegningen og FE. Spenningen langs ribba øker mot indre skive (figur~\ref{fig:path}), slik modell A forutsetter. Midt på ribba gir FE 91 og 81~MPa, nær modell~A (84~MPa). Ytre skive gir lite innspenning, og FE-resultatene ligner mest på modell A. Ved roten er FE-spenningen høyere enn i modell A på grunn av kjervvirkningen i hjørnet. Håndberegningen og FE peker ut det samme kritiske området og gir spenninger av samme størrelsesorden. Vi mener derfor at FE-modellen er satt opp riktig.
 
 Nedbøyningen fra tabell~\ref{tab:analytisk} kan ikke sammenlignes direkte med FE. Forskyvningen i FE (0,11--0,18~mm) tar med at hele plata vrir seg om fastholdingen, mens håndberegningen bare gir nedbøyningen av ribba i forhold til indre skive (0,007--0,029~mm). Som et grovt mål på hvor skjevt akslingene kan bli stående, gir $\varphi \approx U_{\text{maks}}/l$ ca.~$0{,}30^\circ$ i versjon~a og $0{,}19^\circ$ i versjon~b. Dette er en øvre grense, siden $U_{\text{maks}}$ også tar med rotasjonen av hele plata. Til sammenligning gir modell~A $\varphi = Fl^2/(2EI) \approx 0{,}0013$~rad $\approx 0{,}075^\circ$.
 
-Forskjellene mellom modellene har flere årsaker. Ribbene er korte ($l/b \approx 2$), så bjelketeorien er en grov tilnærming, og skjærdeformasjon og lokale effekter ved innfestingene blir ikke fanget opp. Bjelkemodellen tar bare med bøyning og skjærkraft, mens ribba i FE også får noe vridning. Det gir høyere Mises-spenning midt på ribba enn i bjelkemodellen. I tillegg er ribbetverrsnittet forenklet, og avrundingene ved endene er ikke tatt med.
+Forskjellene mellom modellene har flere årsaker. Ribbene er korte ($l/b \approx 2$), så bjelketeorien er en grov tilnærming, og skjærdeformasjon og lokale effekter ved innfestingene blir ikke fanget opp. I tillegg er ribbetverrsnittet forenklet, og avrundingene ved endene er ikke tatt med. Avvikene er derfor størst ved innfestingene, mens FE og modell~A stemmer godt midt på ribba.
 
 \subsubsection{Nøyaktighet}
 Konvergensstudien viser at forskyvninger og spenninger i ribbene er konvergert ved 2~mm nett. Toppen ved fastholdingen i versjon~a er ikke brukt i vurderingen av plata.  Den største usikkerheten ligger i randbetingelsene: en fullstendig fastholding er stivere enn den virkelige forbindelsen. Analysen er lineær-elastisk, noe som er gyldig så lenge spenningene er under flytegrensen, slik de er her.
